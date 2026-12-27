@@ -159,6 +159,11 @@ export class UserController {
 
     try {
       const user = await UserService.findById({ id: userId });
+      if (userId !== req.user.id) {
+        // Datos privados que no se muestran a otros usuarios
+        const { email, googleId, ...publicUser } = user;
+        return res.status(200).json(publicUser);
+      }
       res.status(200).json(user);
     } catch (error) {
       if (error instanceof NotFoundError) {

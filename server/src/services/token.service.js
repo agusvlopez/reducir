@@ -51,7 +51,7 @@ export class TokenService {
     await this.create({ refreshToken: newRefreshToken, userId: userPayload.id, userEmail: userPayload.email });  
     const user = await UserRepository.findById({ id: userPayload.id });
     
-    if (!user) {
+    if (!user || user.isDeleted) {
       throw new ValidationError('Usuario no encontrado.');
     }
 

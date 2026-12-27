@@ -73,7 +73,16 @@ const UserSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   }
-}, { timestamps: true });
+}, {
+  timestamps: true,
+  toJSON: {
+    transform: (_doc, ret) => {
+      delete ret.password;
+      delete ret.__v;
+      return ret;
+    }
+  }
+});
 
 UserSchema.plugin(findOrCreate);
 

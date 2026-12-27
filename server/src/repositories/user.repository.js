@@ -90,6 +90,7 @@ export class UserRepository {
   static async findById({ id }) {
     try {
       const user = await User.findById(id)
+        .select('-password -__v')
         .lean();
       return user;
     } catch (error) {

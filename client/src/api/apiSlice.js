@@ -1,10 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "./baseQuery";
 
 export const apiSlice = createApi({
   reducerPath: "api",
-  baseQuery: fetchBaseQuery({ 
-    baseUrl: "http://localhost:3000"
-  }),  
+  baseQuery,
   tagTypes: ["Users", "User", "Actions", "UserFavorites", "Posts", "PostLikes", "PostComments", "CommentLikes"],
   endpoints: (builder) => ({
     getUsers: builder.query({
