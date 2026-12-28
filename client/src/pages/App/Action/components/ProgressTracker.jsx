@@ -1,10 +1,17 @@
 export default function ProgressTracker({ 
-    checkedDays, 
-    maxChecksByFrequency, 
+    days,
+    target,
     progressPercentage,
-    onCheckToggle 
+    saveStatus,
+    isLoaded,
+    onCheckToggle
 }) {
-    const maxChecks = 30;
+    const statusText = {
+        idle: 'Tu progreso se guarda automáticamente',
+        saving: 'Guardando…',
+        saved: 'Progreso guardado',
+        error: 'No se pudo guardar. Volvé a marcar para reintentar.'
+    };
 
     return (
         <div className="bg-white rounded-[30px] shadow-sm p-6">
@@ -14,7 +21,7 @@ export default function ProgressTracker({
                         Progreso este mes
                     </h3>
                     <span className="text-sm font-medium text-[#005840]">
-                        {checkedDays.length} / {maxChecksByFrequency}
+                        {days} / {target}
                     </span>
                 </div>
                 
@@ -29,19 +36,22 @@ export default function ProgressTracker({
 
             {/* Grid de checks */}
             <div className="grid grid-cols-7 gap-2 mb-4">
-                {Array.from({ length: maxChecks }).map((_, index) => {
-                    const isChecked = checkedDays?.includes(index);
+                {Array.from({ length: target }).map((_, index) => {
+                    const isChecked = index < days;
                     
                     return (
                         <button
                             key={index}
+                            type="button"
+                            disabled={!isLoaded}
                             onClick={() => onCheckToggle(index)}
                             className={`aspect-square rounded-2xl border-2 transition-all duration-200 flex items-center justify-center ${
                                 isChecked
                                     ? 'border-[#005840] bg-[#005840] text-white shadow-md scale-105'
                                     : 'border-gray-300 hover:border-[#005840] hover:bg-[#005840]/5'
                             }`}
-                            aria-label={`Día ${index + 1}`}
+                            aria-label={`Vez ${index + 1}`}
+                            aria-pressed={isChecked}
                         >
                             {isChecked ? (
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -58,26 +68,19 @@ export default function ProgressTracker({
             </div>
 
             {/* Mensaje de progreso */}
-            {checkedDays.length > 0 && (
+            {days > 0 && (
                 <div className={`p-4 rounded-2xl ${
-                    checkedDays.length === maxChecksByFrequency
-                        ? 'bg-green-50 border border-green-200'
-                        : 'bg-blue-50 border border-blue-200'
+                    days === target ? 'bg-green-50 border border-green-200' : 'bg-blue-50 border border-blue-200'
                 }`}>
-                    <p className={`text-sm font-medium ${
-                        checkedDays.length === maxChecksByFrequency
-                            ? 'text-green-800'
-                            : 'text-blue-800'
-                    }`}>
-                        {checkedDays.length > maxChecksByFrequency && 
-                            '¡Wow! 🎉 Estas haciendo mas de lo esperado'}
-                        {checkedDays.length === maxChecksByFrequency && 
-                            '¡Excelente! 🎉 Completaste tu objetivo esta semana'}
-                        {checkedDays.length < maxChecksByFrequency && 
-                            `¡Vas muy bien! Te faltan ${maxChecksByFrequency - checkedDays.length} ${maxChecksByFrequency - checkedDays.length === 1 ? 'vez' : 'veces'} más`}
+                    <p className={`text-sm font-medium ${days === target ? 'text-green-800' : 'text-blue-800'}`}>
+                        {days === target
+                            ? '¡Excelente! 🎉 Completaste tu objetivo del mes'
+                            : `¡Vas muy bien! Te ${target - days === 1 ? 'falta 1 vez' : `faltan ${target - days} veces`}`}
                     </p>
                 </div>
             )}
+
+            <p className="text-center text-xs text-gray-500 mt-3" role="status">{statusText[saveStatus]}</p>
         </div>
     );
 }

@@ -1,81 +1,90 @@
 import { useState, useEffect, useRef } from "react";
+import { toast } from "sonner";
 import { frequencyToChecks } from "../constants/frequencyActions";
-import { useAddActionToAchievedMutation, useCheckActionProgressQuery, useUpdateActionProgressMutation } from "../api/actionsSlice";
+import { useAddActionToAchievedMutation, useCheckActionProgressQuery } from "../api/actionsSlice";
 
-export function useActionProgress(userId, actionId) {
+const SAVE_DELAY = 500;
+
+export function useActionProgress(userId, actionId, carbon) {
     const [frequency, setFrequency] = useState('EveryDay');
-    const [checkedDays, setCheckedDays] = useState([]);
-    
-    const [addActionToAchieved] = useAddActionToAchievedMutation();
-    const [updateActionProgress] = useUpdateActionProgressMutation();
-    
-    const { data: progressResult } = useCheckActionProgressQuery(
-      { userId, actionId },
-      { skip: !userId || !actionId }
+    const [days, setDays] = useState(0);
+    const [loadedId, setLoadedId] = useState(null);
+    const [saveStatus, setSaveStatus] = useState('idle');
+    const pending = useRef(null);
+
+    const [saveProgress] = useAddActionToAchievedMutation();
+    const { currentData, isFetching, isError } = useCheckActionProgressQuery(
+        { userId, actionId },
+        { skip: !userId || !actionId, refetchOnMountOrArgChange: true }
     );
 
+    // Se carga una sola vez por acción, para no pisar lo que se está marcando
     useEffect(() => {
-        if (progressResult) {
-            const { frequency: fetchedFrequency, progress: fetchedProgress } = progressResult;
-            
-            if (fetchedFrequency) {
-                setFrequency(fetchedFrequency);
+        if (isFetching || isError || currentData === undefined || loadedId === actionId) return;
+
+        const savedFrequency = currentData?.frequency || 'EveryDay';
+        setFrequency(savedFrequency);
+        const savedProgress = Math.min(currentData?.progress || 0, 100);
+        setDays(Math.round((savedProgress / 100) * frequencyToChecks[savedFrequency]));
+        setSaveStatus('idle');
+        setLoadedId(actionId);
+    }, [currentData, isFetching, isError, actionId, loadedId]);
+
+    const flush = () => {
+        const save = pending.current;
+        if (!save) return;
+        clearTimeout(save.timer);
+        pending.current = null;
+        save.run();
+    };
+
+    // Si se sale de la pantalla antes de que se guarde, se guarda en ese momento
+    useEffect(() => flush, [actionId]);
+
+    const scheduleSave = (newDays, newFrequency) => {
+        clearTimeout(pending.current?.timer);
+        setSaveStatus('saving');
+
+        const run = async () => {
+            const result = await saveProgress({ userId, actionId, carbon, days: newDays, frequency: newFrequency });
+            if (result.error) {
+                setSaveStatus('error');
+                toast.error('No se pudo guardar tu progreso.');
+            } else {
+                setSaveStatus('saved');
             }
+        };
 
-            if (fetchedProgress !== undefined) {
-                const maxChecksForFrequency = frequencyToChecks[fetchedFrequency] || 30;
-                const numCheckedDays = Math.round((fetchedProgress / 100) * maxChecksForFrequency);
-                const newCheckedDays = Array.from({ length: numCheckedDays }, (_, i) => i);
-                                
-                setCheckedDays(newCheckedDays);
-            }
-        }
-    }, [progressResult]);
+        pending.current = { run, timer: setTimeout(flush, SAVE_DELAY) };
+    };
 
-    const maxChecks = 30;
-    const maxChecksByFrequency = frequencyToChecks[frequency];
-    const progressPercentage = (checkedDays.length / maxChecksByFrequency) * 100;
+    const isLoaded = loadedId === actionId;
+    const target = frequencyToChecks[frequency];
 
-    const debouncedUpdateProgressRef = useRef(null);
-
+    // Tocar una casilla marca hasta ahí; tocar la última marcada la desmarca
     const handleCheckToggle = (index) => {
-        const newCheckedDays = checkedDays.includes(index)
-            ? checkedDays.filter(i => i !== index)
-            : [...checkedDays, index];
-        
-        setCheckedDays(newCheckedDays);
-        
-        const progressPercentage = Math.round((newCheckedDays.length / maxChecks) * 100);
-        
-        //?? TODO: CHEQUEAR ESTO que hace exactamente 
-        if (debouncedUpdateProgressRef.current) {
-            debouncedUpdateProgressRef.current(actionId, userId, progressPercentage);
-        }
-    }
+        if (!isLoaded) return;
+        const newDays = index + 1 === days ? index : index + 1;
+        setDays(newDays);
+        scheduleSave(newDays, frequency);
+    };
 
-    const handleFrequencyChange = (newFrequency) => {     
+    const handleFrequencyChange = (newFrequency) => {
+        if (!isLoaded || newFrequency === frequency) return;
+        const newDays = Math.min(days, frequencyToChecks[newFrequency]);
         setFrequency(newFrequency);
-    }
-
-    const handleAddToAchieved = async ({ action, carbon }) => {       
-        const response = await addActionToAchieved({   
-            userId,
-            actionId: action._id,
-            carbon,
-            frequency,
-            progress: progressPercentage,
-        });
-
-        console.log("response", response);       
-    }
+        setDays(newDays);
+        if (days > 0) scheduleSave(newDays, newFrequency);
+    };
 
     return {
         frequency,
-        checkedDays,
-        progressPercentage,
-        maxChecksByFrequency,
+        days,
+        target,
+        progressPercentage: (days / target) * 100,
+        saveStatus,
+        isLoaded,
         handleCheckToggle,
-        handleFrequencyChange,
-        handleAddToAchieved
-    }
+        handleFrequencyChange
+    };
 }

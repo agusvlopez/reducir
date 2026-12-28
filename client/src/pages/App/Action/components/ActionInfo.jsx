@@ -2,12 +2,10 @@ import CarbonImpactCard from "./CarbonImpactCard";
 import ActionButtons from "./ActionButtons";
 import FrequencySelector from "./FrequencySelector";
 import ProgressTracker from "./ProgressTracker";
-import CompletionButton from "./CompletionButton";
 import CompletionMessage from "./CompletionMessage";
 import TipsCard from "./TipsCard";
 
 export default function ActionInfo({ action, actionData, progressData }) {
-    console.log("action", action);
     
     const { 
         isActionSaved, 
@@ -20,12 +18,13 @@ export default function ActionInfo({ action, actionData, progressData }) {
 
     const {
         frequency,
-        checkedDays,
+        days,
+        target,
         progressPercentage,
-        maxChecksByFrequency,
+        saveStatus,
+        isLoaded,
         handleFrequencyChange,
-        handleCheckToggle,
-        handleAddToAchieved
+        handleCheckToggle
     } = progressData;
 
     return (
@@ -54,22 +53,18 @@ export default function ActionInfo({ action, actionData, progressData }) {
                         />
 
                         <ProgressTracker
-                            checkedDays={checkedDays}
-                            maxChecksByFrequency={maxChecksByFrequency}
+                            days={days}
+                            target={target}
                             progressPercentage={progressPercentage}
+                            saveStatus={saveStatus}
+                            isLoaded={isLoaded}
                             onCheckToggle={handleCheckToggle}
-                        />
-
-                        <CompletionButton
-                            checkedDays={checkedDays}
-                            maxChecksByFrequency={maxChecksByFrequency}
-                            onComplete={() => handleAddToAchieved({ action: action, carbon: action.carbon })}
                         />
                     </>
                 )}
 
                 {isActionAchieved && (
-                    <CompletionMessage checkedDays={checkedDays} />
+                    <CompletionMessage days={days} />
                 )}
 
                 <TipsCard isActionAchieved={isActionAchieved} />

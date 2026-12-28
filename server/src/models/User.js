@@ -7,7 +7,8 @@ const HabitSchema = new mongoose.Schema({
   frequency: { type: String, enum: ['EveryDay', 'SixAWeek', 'FiveAWeek', 'FourAWeek', 'ThreeAWeek', 'TwoAWeek', 'OnceAWeek', 'OnceAFortnight', 'OnceAMonth'], required: true },
   progress: { type: Number, default: 0 },
   co2ReductionPerAction: { type: Number, default: 0 },
-  co2ReductionTotal: { type: Number, default: 0 }
+  co2ReductionTotal: { type: Number, default: 0 },
+  month: { type: String } // mes del progreso, formato "2026-12"
 }, { _id: false });
 
 
@@ -62,6 +63,8 @@ const UserSchema = new mongoose.Schema({
     targetValue: Number,
     startDate: Date,
     completedAt: Date,
+    endDate: Date, // 12 meses después de startDate
+    savedKg: Number, // CO₂ ahorrado con acciones desde que se creó la meta
     status: { type: String, enum: ['inactive', 'active', 'completed', 'abandoned'], default: 'inactive' }
   },
   googleId: {

@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import cron from 'node-cron';
+import { resetMonthlyHabits } from '../repositories/habit.repository.js';
 
 // Ejecutar el primer día de cada mes a las 00:01
 export const startMonthlyUpdateJob = () => {
@@ -9,6 +10,9 @@ export const startMonthlyUpdateJob = () => {
     try {
       const currentMonth = new Date().toISOString().slice(0, 7);
       
+      // Primero se reinician los hábitos, así el mes nuevo arranca con la huella base
+      await resetMonthlyHabits();
+
       // Obtener todos los usuarios activos
       const users = await User.find({ carbonFootprintMonthly: { $exists: true } });
       
