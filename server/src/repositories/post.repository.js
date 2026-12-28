@@ -69,6 +69,7 @@ export class PostRepository {
     try {
       const post = await Post.findOne({ _id: postId, isDeleted: false })
       .populate('userId', 'name username image')
+      .sort({ createdAt: -1 })
       .lean();
       if(post === null) {       
         throw new NotFoundError('No se encontró el post');
@@ -91,11 +92,6 @@ export class PostRepository {
       const posts = await Post.find({ userId, isDeleted: false })
       .populate('userId', 'name username image')
       .lean();
-      if(posts.length === 0) {       
-        throw new NotFoundError('No se encontraron posts para este usuario');
-      }
-      console.log("posts", posts);
-      
       return posts;
     } catch (error) {
       if(error.name === 'NotFoundError') {

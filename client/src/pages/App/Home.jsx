@@ -348,8 +348,8 @@ export function Home() {
                     <Link to={"/app/posts"} className="text-dark-green font-semibold">Ir a comunidad</Link>
 
                     {ownUserPostsLoading && <Loader />}
-                    {ownUserPostsError && <p className="text-red-500">Error al cargar las publicaciones: {ownUserPostsData}</p>}
-                    {ownUserPostsData?.length === 0 || ownUserPostsData === undefined && (
+                    {ownUserPostsError && <p className="text-red-500">Error al cargar las publicaciones</p>}
+                    {ownUserPostsData?.length === 0 && (
                         <div className="text-center py-8">
                             <p className="text-gray-600 font-medium mb-2">
                                 No hay publicaciones
@@ -365,6 +365,7 @@ export function Home() {
                                 key={post._id}>
                                 <Post 
                                     id={post._id}
+                                    userId={post.userId?._id}
                                     name={post.userId?.name}
                                     username={post.userId?.username}
                                     profileImage={post.userId?.image}
@@ -454,6 +455,7 @@ export function Home() {
                                 key={post._id}>
                                 <Post 
                                     id={post._id}
+                                    userId={post.userId?._id}
                                     name={post.userId?.name}
                                     username={post.userId?.username}
                                     profileImage={post.userId?.image}
