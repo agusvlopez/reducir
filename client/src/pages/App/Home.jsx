@@ -16,12 +16,10 @@ import { useGetSavedActionsQuery } from "../../api/actionsSlice";
 import {Loader} from "../../components/Base/Loader";
 import ButtonLink from "../../components/Base/ButtonLink";
 import GoalStatusCard from "../../components/Cards/GoalStatusCard";
-import { useUserData } from "../../hooks/useUserData";
 
 export function Home() { 
     const { userId } = useParams();
     const { userId: authUserId } = useAuth();
-    const { actionsAchieved } = useUserData();
 
     const { data: userData, isLoading: isUserLoading, isError: isUserError, error: userError} = useGetUserQuery(userId, { skip: !userId });
 
@@ -52,6 +50,13 @@ export function Home() {
         userId,
         { skip: !userId }
     );
+
+    // Hábitos al 100% del objetivo del mes = logrados; el resto sigue en proceso
+    const habits = userData?.actions_achieved || [];
+    const actionsAchieved = habits.filter(habit => habit.progress >= 100);
+    const achievedIds = actionsAchieved.map(habit => habit.id);
+    const actionsInProgress = [...new Set([...habits.map(habit => habit.id), ...actionsSaved])]
+        .filter(actionId => !achievedIds.includes(actionId));
 
     const handleSections = (value) => {
         setSectionSelected(value);
@@ -209,7 +214,7 @@ export function Home() {
             <section className="mt-[40px] px-6 flex flex-col gap-4">
                 <div>
                     <h2 className="text-[20px] font-semibold">Mis acciones en proceso</h2>
-                    <p className="text-sm">Opciones guardadas para hacer cuando te sientas listo/a.</p>
+                    <p className="text-sm">Acciones que empezaste o guardaste para hacer cuando te sientas listo/a.</p>
                 </div>
                 <Link to={"/app/actions"} className="font-semibold text-[#005840] flex items-center gap-2 hover:underline w-max">
                 <svg width="20" height="20" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -219,10 +224,10 @@ export function Home() {
                 Agregar una acción
                 </Link>
 
-                {actionsSaved?.length === 0 &&
+                {actionsInProgress.length === 0 &&
                     <div className="text-center py-8">
                         <p className="text-gray-600 font-medium mb-2">
-                            No hay acciones guardadas
+                            No hay acciones en proceso
                         </p>
                     </div>
                 }
@@ -235,7 +240,7 @@ export function Home() {
                     {actionsSavedError && (
                         <p className="text-red-500">Error al cargar las acciones</p>
                     )}
-                    {actionsSaved?.map((actionId) => {
+                    {actionsInProgress.map((actionId) => {
                         const savedAction = ACTIONS?.find(a => a._id === actionId);
 
                         if (!savedAction) return null;
@@ -266,7 +271,7 @@ export function Home() {
                     {actionsAchieved?.length === 0 &&
                         <div className="text-center py-8">
                             <p className="text-gray-600 font-medium mb-2">
-                                No hay acciones guardadas
+                                Todavía no hay acciones logradas este mes
                             </p>
                         </div>
                     }
