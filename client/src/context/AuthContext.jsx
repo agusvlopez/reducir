@@ -4,6 +4,7 @@ import { useCreateUserMutation, useLoginUserMutation } from '../api/apiSlice';
 import { useNavigate } from 'react-router-dom';
 import { baseURL } from '../utils/axios';
 import { toast } from 'sonner';
+import { refreshSession, setToken, setOnSessionExpired } from '../api/session';
 
 const AuthContext = createContext();
 
@@ -18,8 +19,13 @@ export const AuthProvider = ({ children }) => {
 
   const [user, _setUser] = useState();
   const [userId, setUserId] = useState();
-  const [accessToken, setAccessToken] = useState();
+  const [accessToken, _setAccessToken] = useState();
   const [loading, setLoading] = useState(true);
+
+  const setAccessToken = (token) => {
+    setToken(token);
+    _setAccessToken(token);
+  }
 
   /**
    * Establece el usuario en el estado de forma segura,
@@ -27,7 +33,7 @@ export const AuthProvider = ({ children }) => {
    */
   const setUser = (userData) => {
     if (userData) {
-      const { _password, ...safeUser } = userData;
+      const { password: _password, ...safeUser } = userData;
       _setUser(safeUser);
     } else {
       _setUser(null);
@@ -36,16 +42,13 @@ export const AuthProvider = ({ children }) => {
 
   const fetchAccessToken = async () => {
     try {
-      const response = await axios.post(`${baseURL}/tokens`, {}, {
-        withCredentials: true
-      });
-      console.log("response fetchAccessToken", response);
+      const data = await refreshSession();
 
-      setAccessToken(response?.data?.accessToken);
-      setUserId(response?.data?.user?._id);
-      setUser(response?.data?.user);
+      setAccessToken(data?.accessToken);
+      setUserId(data?.user?._id);
+      setUser(data?.user);
       
-      return response?.data;
+      return data;
     } catch (error) {        
       setAccessToken(null);
       setUserId(null);
@@ -148,7 +151,13 @@ export const AuthProvider = ({ children }) => {
   }
   
 
-  useEffect(() => {    
+  useEffect(() => {
+    setOnSessionExpired(() => {
+      _setAccessToken(null);
+      setUserId(null);
+      _setUser(null);
+    });
+
     const initAuth = async () => {
       try {
         await fetchAccessToken();

@@ -1,3 +1,4 @@
+import { getUserInfo } from "../services/userInfo.service.js";
 import { ConflictError } from "../errors/ConflictError.js";
 import { NotFoundError } from "../errors/NotFoundError.js";
 import { ValidationError } from "../errors/ValidationError.js";
@@ -7,7 +8,6 @@ export class PostController {
 
   static async create(req, res) {
     const { userId, actionId, carbon_reduced, category, content } = req.body;
-    const userInfo = JSON.parse(req.body.userInfo);
 
     let imageBase64 = null;
     if (req.file) {
@@ -15,6 +15,7 @@ export class PostController {
     }
 
     try {
+      const userInfo = await getUserInfo(req.user.id);
       const post = await PostService.create({ 
         userId,
         actionId, 

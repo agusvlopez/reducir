@@ -4,7 +4,7 @@ export class PostCommentLikeController {
   static async toggleLike(req, res) {
     try {      
       const { commentId } = req.params;
-      const { userId } = req.query;
+      const userId = req.user.id;
 
       const result = await PostCommentLikeService.toggleLike(commentId, userId);
       
@@ -17,7 +17,7 @@ export class PostCommentLikeController {
   static async getLikeStatus(req, res) {
     try {
       const { commentId } = req.params;
-      const { userId } = req.query;
+      const userId = req.user.id;
 
       const hasLiked = await PostCommentLikeService.hasUserLiked(commentId, userId);
       const likesCount = await PostCommentLikeService.getLikesCount(commentId);

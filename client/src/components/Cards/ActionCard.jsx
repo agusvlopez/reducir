@@ -3,7 +3,7 @@ import { HeartIcon } from "../Icons/Heart";
 import { ImagePill } from "../Base/ImagePill.jsx";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useCheckAchievedActionQuery, useCheckSavedActionQuery, useToggleSavedActionMutation } from "../../api/actionsSlice.js";
-import AchievementIcon from "../../assets/icons/Achievement.webp";
+import AchievementIcon from "../../assets/icons/achievement.webp";
 
 export function ActionCard({
     id,

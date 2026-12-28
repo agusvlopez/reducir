@@ -7,7 +7,7 @@ import cookieParser from "cookie-parser";
 import session from 'express-session';
 import passport from 'passport';
 
-import { PORT } from "./config.js";
+import { PORT, CLIENT_URL } from "./config.js";
 import { configurePassport } from './config/passport.config.js';
 
 // Routers
@@ -22,7 +22,7 @@ import authRouter from './routes/auth.route.js';
 import { startMonthlyUpdateJob } from './cronJobs/monthlyUpdate.js';
 
 const corsOptions = {
-  origin: true, //todo: change it
+  origin: CLIENT_URL.split(','),
   credentials: true
 };
 
