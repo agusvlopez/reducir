@@ -15,19 +15,37 @@ export const resetMonthlyHabits = (filter = {}) => {
   const month = getCurrentMonth();
   const isStale = { $ne: [{ $ifNull: ['$$h.month', month] }, month] };
 
+  // Datos anteriores podían superar el 100% y descontar CO₂ de más
+  const isOver = { $and: [{ $not: [isStale] }, { $gt: ['$$h.progress', 100] }] };
+  const excess = {
+    $map: {
+      input: { $filter: { input: habits, as: 'h', cond: isOver } },
+      as: 'h',
+      in: { $subtract: ['$$h.co2ReductionTotal', '$$h.co2ReductionPerAction'] }
+    }
+  };
+
   return User.updateMany(
     { ...filter, 'actions_achieved.0': { $exists: true } },
     [{
       $set: {
         carbonFootprintMonthly: {
-          $add: ['$carbonFootprintMonthly', sumReductions({ $filter: { input: habits, as: 'h', cond: isStale } })]
+          $add: [
+            '$carbonFootprintMonthly',
+            sumReductions({ $filter: { input: habits, as: 'h', cond: isStale } }),
+            { $sum: excess }
+          ]
         },
         actions_achieved: {
           $map: {
             input: habits,
             as: 'h',
             in: {
-              $mergeObjects: ['$$h', { $cond: [isStale, { progress: 0, co2ReductionTotal: 0, month }, { month }] }]
+              $mergeObjects: [
+                '$$h',
+                { $cond: [isStale, { progress: 0, co2ReductionTotal: 0, month }, { month }] },
+                { $cond: [isOver, { progress: 100, co2ReductionTotal: '$$h.co2ReductionPerAction' }, {}] }
+              ]
             }
           }
         }

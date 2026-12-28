@@ -24,7 +24,8 @@ export function useActionProgress(userId, actionId, carbon) {
 
         const savedFrequency = currentData?.frequency || 'EveryDay';
         setFrequency(savedFrequency);
-        setDays(Math.round(((currentData?.progress || 0) / 100) * frequencyToChecks[savedFrequency]));
+        const savedProgress = Math.min(currentData?.progress || 0, 100);
+        setDays(Math.round((savedProgress / 100) * frequencyToChecks[savedFrequency]));
         setSaveStatus('idle');
         setLoadedId(actionId);
     }, [currentData, isFetching, isError, actionId, loadedId]);
