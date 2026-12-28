@@ -1,3 +1,5 @@
+import { findAction } from '../services/actionCatalog.service.js';
+import { UserService } from '../services/user.service.js';
 import { getUserInfo } from "../services/userInfo.service.js";
 import { ConflictError } from "../errors/ConflictError.js";
 import { NotFoundError } from "../errors/NotFoundError.js";
@@ -7,7 +9,7 @@ import { PostService } from "../services/post.service.js";
 export class PostController {
 
   static async create(req, res) {
-    const { userId, actionId, carbon_reduced, category, content } = req.body;
+    const { userId, actionId, content } = req.body;
 
     let imageBase64 = null;
     if (req.file) {
@@ -15,13 +17,22 @@ export class PostController {
     }
 
     try {
+      const action = findAction(actionId);
+      // También pone al día el progreso si cambió el mes
+      const user = await UserService.findById({ id: req.user.id });
+      const habit = user.actions_achieved?.find((h) => h.id === actionId);
+
+      if (!action || !(habit?.co2ReductionTotal > 0)) {
+        throw new ValidationError('Primero registrá progreso en esa acción.');
+      }
+
       const userInfo = await getUserInfo(req.user.id);
       const post = await PostService.create({ 
         userId,
         actionId, 
-        carbon_reduced,
+        carbon_reduced: habit.co2ReductionTotal,
         userInfo,
-        category, 
+        category: action.category.toLowerCase(),
         content, 
         image: imageBase64 
       });

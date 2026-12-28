@@ -18,7 +18,7 @@ export function Action() {
     const action = ACTIONS.find(action => action._id === id);
     
     const actionData = useActionData(userId, id);
-    const progressData = useActionProgress(userId, id, action?.carbon);
+    const progressData = useActionProgress(userId, id);
 
     const goBack = () => navigate(-1);
 

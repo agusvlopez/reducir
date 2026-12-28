@@ -1,3 +1,4 @@
+import { findAction } from './actionCatalog.service.js';
 import { resetMonthlyHabits, saveHabit } from '../repositories/habit.repository.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
@@ -135,13 +136,14 @@ export class UserService {
     return favoriteActions;
   }
 
-  static async upsertActionProgress({ userId, actionId, frequency, days, carbon }) {
+  static async upsertActionProgress({ userId, actionId, frequency, days }) {
     const target = frequencyToChecks[frequency];
 
     if (!target) {
       throw new ValidationError('Frecuencia inválida.');
     }
-    if (typeof actionId !== 'string' || !Number.isInteger(days) || days < 0 || !Number.isFinite(carbon) || carbon < 0) {
+    const action = findAction(actionId);
+    if (!action || !Number.isInteger(days) || days < 0) {
       throw new ValidationError('Datos de progreso inválidos.');
     }
 
@@ -149,7 +151,7 @@ export class UserService {
     const progress = (times / target) * 100;
 
     await resetMonthlyHabits({ _id: userId });
-    return saveHabit({ userId, actionId, frequency, progress, times, carbon });
+    return saveHabit({ userId, actionId, frequency, progress, times, carbon: action.carbon });
   }
 
   static async checkActionProgress({ userId, actionId }) {

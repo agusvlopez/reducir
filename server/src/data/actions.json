@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "68c2063372a141eb4a77c0e0",
+    "title": "Reciclar botellas plásticas",
+    "category": "Reciclaje",
+    "carbon": 2
+  },
+  {
+    "_id": "68c2063372a141eb4a77c0e5",
+    "title": "Usar transporte público",
+    "category": "Agua",
+    "carbon": 5
+  },
+  {
+    "_id": "3",
+    "title": "Reducir consumo de carne",
+    "category": "Alimentación",
+    "carbon": 4
+  },
+  {
+    "_id": "4",
+    "title": "Apagar luces innecesarias",
+    "category": "Energía",
+    "carbon": 1
+  },
+  {
+    "_id": "5",
+    "title": "Reutilizar bolsas",
+    "category": "Reciclaje",
+    "carbon": 1
+  },
+  {
+    "_id": "6",
+    "title": "Plantar un árbol",
+    "category": "Agua",
+    "carbon": 10
+  }
+]
