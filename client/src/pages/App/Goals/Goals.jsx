@@ -21,14 +21,7 @@ function GoalsContent() {
     const { isOpen, _onOpen, onOpenChange } = useDisclosure();
     const { customGoal, setSliderValue } = useGoals();
 
-    const goalInfo = getGoalProgressInfo({
-        baselineValue: userData?.carbonGoal?.baselineValue,
-        targetReductionPercentage: userData?.carbonGoal?.targetReductionPercentage,
-        targetValue: userData?.carbonGoal?.targetValue,
-        currentCarbon: userData?.carbonFootprintYearly,
-        startDate: userData?.carbonGoal?.startDate,
-        year: userData?.carbonGoal?.year
-    });
+    const goalInfo = getGoalProgressInfo(userData?.carbonGoal);
     
     useEffect(() => {
         if (userData) {

@@ -5,6 +5,10 @@ import User from '../models/User.js';
 export const getCurrentMonth = () =>
   new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' }).slice(0, 7);
 
+const oneYearAfterStart = { $dateAdd: { startDate: '$carbonGoal.startDate', unit: 'year', amount: 1 } };
+const goalEnd = { $ifNull: ['$carbonGoal.endDate', oneYearAfterStart] };
+const goalKg = { $subtract: ['$carbonGoal.baselineValue', '$carbonGoal.targetValue'] };
+
 const habits = { $ifNull: ['$actions_achieved', []] };
 const sumReductions = (input) => ({ $sum: { $map: { input, as: 'h', in: '$$h.co2ReductionTotal' } } });
 
@@ -71,7 +75,19 @@ export const resetMonthlyHabits = (filter = {}) => {
           actions_achieved: '$updated'
         }
       },
-      { $unset: 'updated' }
+      { $unset: 'updated' },
+      // Metas creadas antes: el acumulado arranca con lo ahorrado este mes
+      {
+        $set: {
+          'carbonGoal.savedKg': {
+            $cond: [
+              { $and: [{ $eq: ['$carbonGoal.status', 'active'] }, { $eq: [{ $ifNull: ['$carbonGoal.savedKg', null] }, null] }] },
+              sumReductions('$actions_achieved'),
+              { $ifNull: ['$carbonGoal.savedKg', '$$REMOVE'] }
+            ]
+          }
+        }
+      }
     ],
     { timestamps: false }
   );
@@ -83,6 +99,13 @@ export const saveHabit = ({ userId, actionId, frequency, progress, times, carbon
   const total = carbon * times;
   const sameId = { $eq: ['$$h.id', { $literal: actionId }] };
   const habit = { id: actionId, frequency, progress, co2ReductionPerAction: carbon, co2ReductionTotal: total, month };
+
+  const goalIsOpen = {
+    $and: [
+      { $in: ['$carbonGoal.status', ['active', 'completed']] },
+      { $gt: [goalEnd, '$$NOW'] }
+    ]
+  };
 
   return User.findByIdAndUpdate(
     userId,
@@ -114,6 +137,29 @@ export const saveHabit = ({ userId, actionId, frequency, progress, times, carbon
                 ]
               }
             }
+          }
+        }
+      },
+      // La meta acumula lo ahorrado mientras está vigente, y no se reinicia cada mes
+      {
+        $set: {
+          'carbonGoal.savedKg': {
+            $cond: [
+              goalIsOpen,
+              { $max: [0, { $add: [{ $ifNull: ['$carbonGoal.savedKg', 0] }, { $subtract: [total, '$previous'] }] }] },
+              { $ifNull: ['$carbonGoal.savedKg', '$$REMOVE'] }
+            ]
+          }
+        }
+      },
+      {
+        $set: {
+          'carbonGoal.status': {
+            $cond: [
+              goalIsOpen,
+              { $cond: [{ $gte: ['$carbonGoal.savedKg', goalKg] }, 'completed', 'active'] },
+              { $ifNull: ['$carbonGoal.status', '$$REMOVE'] }
+            ]
           }
         }
       },

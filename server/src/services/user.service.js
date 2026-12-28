@@ -338,39 +338,45 @@ export class UserService {
   }
 
   static async setCarbonGoal({ userId, reductionPercentage }){
-    const user = await UserRepository.findById({ id: userId });
-    if (!user) throw new Error('Usuario no encontrado');
-    
-    const currentYear = new Date().getFullYear();
-    let baselineValue;
-    let startDate = new Date();
-
-    if (user.carbonGoal && user.carbonGoal.status === 'active') {
-      const existingGoal = user.carbonGoal;
-      
-      if (existingGoal.year === currentYear) {
-        baselineValue = existingGoal.baselineValue;
-        startDate = existingGoal.startDate;
-      } else {
-        baselineValue = user.carbonFootprintYearly;
-      }
-    } else {
-      baselineValue = user.carbonFootprintYearly;
+    const percentage = Number(reductionPercentage);
+    if (!(percentage > 0 && percentage <= 100)) {
+      throw new ValidationError('El porcentaje debe estar entre 1 y 100.');
     }
 
-    const targetValue = Math.round(baselineValue * (1 - reductionPercentage / 100));
-    
+    // findById también reinicia los hábitos si cambió el mes
+    const user = await UserRepository.findById({ id: userId });
+    if (!user) throw new Error('Usuario no encontrado');
+
+    const goal = user.carbonGoal;
+    const now = new Date();
+    const addYear = (date) => new Date(new Date(date).setFullYear(new Date(date).getFullYear() + 1));
+    const isCurrent = ['active', 'completed'].includes(goal?.status)
+      && new Date(goal.endDate ?? addYear(goal.startDate)) > now;
+
+    // Cambiar el porcentaje de una meta vigente conserva punto de partida, plazo y lo ahorrado
+    const baselineValue = isCurrent ? goal.baselineValue : user.carbonFootprintYearly;
+    if (!(baselineValue > 0)) {
+      throw new ValidationError('Primero hacé el test de huella de carbono.');
+    }
+
+    const startDate = isCurrent ? goal.startDate : now;
+    const savedKg = isCurrent && goal.savedKg !== undefined
+      ? goal.savedKg
+      : user.actions_achieved.reduce((sum, h) => sum + (h.co2ReductionTotal || 0), 0);
+    const targetValue = Math.round(baselineValue * (1 - percentage / 100));
+
     const newGoal = {
-      year: currentYear,
-      targetReductionPercentage: reductionPercentage,
-      baselineValue, 
+      year: new Date(startDate).getFullYear(),
+      targetReductionPercentage: percentage,
+      baselineValue,
       targetValue,
-      startDate, 
-      status: 'active'
+      startDate,
+      endDate: isCurrent && goal.endDate ? goal.endDate : addYear(startDate),
+      savedKg,
+      status: savedKg >= baselineValue - targetValue ? 'completed' : 'active'
     };
 
-    const updatedUser = await UserRepository.setCarbonGoal({ userId, carbonGoal: newGoal });
-    return updatedUser;
+    return UserRepository.setCarbonGoal({ userId, carbonGoal: newGoal });
   }
 
   static async getSuggestedUsers({ userId, limit = 5 }) {

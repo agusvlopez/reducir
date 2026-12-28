@@ -63,6 +63,8 @@ const UserSchema = new mongoose.Schema({
     targetValue: Number,
     startDate: Date,
     completedAt: Date,
+    endDate: Date, // 12 meses después de startDate
+    savedKg: Number, // CO₂ ahorrado con acciones desde que se creó la meta
     status: { type: String, enum: ['inactive', 'active', 'completed', 'abandoned'], default: 'inactive' }
   },
   googleId: {

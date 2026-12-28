@@ -1,51 +1,13 @@
+import { getGoalProgressInfo } from "../../helpers/getGoalProgress";
 import { Link } from "react-router-dom";
 import { DonutProgress } from "../DonutProgress";
 import { CarbonIcon } from "../Icons/Carbon";
 import ButtonLink from "../Base/ButtonLink";
 
-export function GoalProgressCard({
-  targetReductionPercentage = 0,
-  baselineValue = 0,     
-  targetValue = 0,        
-  currentCarbon = 0,
-  startDate = 0,
-  year = 0,
-  isOwnProgress = false,  
-}) {
-  //TODO: PASAR ESTA LOGICA A UN HELPER 
-  // Calcular el porcentaje de progreso
-  const calculateProgress = () => {
-    // Cuánto necesita reducir en total
-    const totalReductionNeeded = baselineValue - targetValue;
-    
-    // Cuánto ha reducido hasta ahora
-    const currentReduction = baselineValue - currentCarbon;
-    
-    // Porcentaje de progreso (0-100)
-    const progress = Math.min(100, Math.max(0, 
-      (currentReduction / totalReductionNeeded) * 100
-    ));
-    
-    return Math.round(progress);
-  };
-
-  // Calcular cuánto falta
-  const remaining = Math.max(0, currentCarbon - targetValue).toFixed(1);
-  
-  // Verificar si ya alcanzó la meta
-  const goalAchieved = currentCarbon <= targetValue;
-
-  const progressPercentage = calculateProgress();
-  
-  // 1️⃣ Convertimos las fechas a objetos Date
-  const start = new Date(startDate);
-  const endOfYear = new Date(year, 11, 31); // mes 11 = diciembre (0-indexed)
-
-  // 2️⃣ Calculamos la diferencia en milisegundos
-  const diffMs = endOfYear - start;
-
-  // 3️⃣ Convertimos a días
-  const daysRemaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+export function GoalProgressCard({ goal, isOwnProgress = false }) {
+  const { savedKg, totalKg, remaining, goalAchieved, daysRemaining, progressPercentage } = getGoalProgressInfo(goal);
+  const targetReductionPercentage = goal?.targetReductionPercentage ?? 0;
+  const isExpired = goal?.startDate && daysRemaining === 0;
 
   return (
     <div className="flex items-center justify-around gap-2">
@@ -53,10 +15,10 @@ export function GoalProgressCard({
         <h3>Objetivo</h3>
         <span className="bg-[#ED6C1D] p-1 px-2 rounded-[30px] text-xs md:text-sm md:px-4 text-white w-fit mb-2">Reducir la huella un {targetReductionPercentage}%</span>
 
-      {goalAchieved ? (
+      {goalAchieved || isExpired ? (
           <>
             <div className="p-2 rounded-lg">
-              <p className="text-dark-green font-semibold">¡Meta alcanzada! 🎉</p>
+              <p className="text-dark-green font-semibold">{goalAchieved ? '¡Meta alcanzada! 🎉' : 'La meta venció'}</p>
               {/* TODO: HACER ESTA LOGICA */}
               compartir logro
             </div>
@@ -87,9 +49,10 @@ export function GoalProgressCard({
             </svg>
             <span>Días restantes: {daysRemaining}</span>
           </div>
+          <p>Ahorraste {Math.round(savedKg)} de {Math.round(totalKg)} kg</p>
           <div className="flex items-center gap-1 text-[#005840] font-semibold">
               <CarbonIcon />
-              <span>Reducir {remaining} kg</span>
+              <span>Faltan {Math.round(remaining)} kg</span>
           </div>
         {isOwnProgress &&  
           <ButtonLink 

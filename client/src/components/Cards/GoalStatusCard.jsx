@@ -59,12 +59,7 @@ export default function GoalStatusCard({ userData, isOwnProfile = true }) {
         )
       ) : (
           <GoalProgressCard
-            targetReductionPercentage={userData?.carbonGoal?.targetReductionPercentage}
-            baselineValue={userData?.carbonGoal?.baselineValue}
-            targetValue={userData?.carbonGoal?.targetValue}
-            currentCarbon={userData?.carbonFootprintYearly}
-            startDate={userData?.carbonGoal?.startDate}
-            year={userData?.carbonGoal?.year}
+            goal={userData?.carbonGoal}
             isOwnProgress={isOwnProfile}
           />
       )}
