@@ -180,9 +180,9 @@ export class UserController {
   //este estoy usando:
   static async upsertActionProgress(req, res) {
     try {
-      const { userId, actionId, frequency, days, carbon } = req.body;
+      const { userId, actionId, frequency, days } = req.body;
       
-      const result = await UserService.upsertActionProgress({ userId, actionId, frequency, days, carbon });  
+      const result = await UserService.upsertActionProgress({ userId, actionId, frequency, days });  
       
       return res.status(200).json({
         success: true,

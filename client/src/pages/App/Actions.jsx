@@ -4,7 +4,6 @@ import { Heading } from "../../components/Base/Heading";
 import { Pill } from "../../components/Base/Pill";
 import { ActionCard } from "../../components/Cards/ActionCard";
 import { Search } from "../../components/Inputs/Search";
-import ACTIONS from "../../assets/data/actions.json";
 import {
     useDisclosure,
 } from "@heroui/react";
@@ -25,7 +24,6 @@ const ITEMS_PER_LOAD = 8;
 export function Actions() {
     const {data: actions, isError, isLoading} = useGetActionsQuery();
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
-    console.log("actions",actions);
     
     const [category, setCategory] = useState("");
     const [searchQuery, setSearchQuery] = useState("");
@@ -50,12 +48,12 @@ export function Actions() {
 
     // Filtrar acciones
     const filteredActions = useMemo(() => {
-        return ACTIONS?.filter(
+        return actions?.filter(
             (action) =>
                 (!category || action.category.toLowerCase() === category.toLowerCase()) &&
                 (!searchQuery || action.title.toLowerCase().includes(searchQuery.toLowerCase()))
         ) || [];
-    }, [category, searchQuery]);
+    }, [actions, category, searchQuery]);
 
     // Datos para mostrar con lazy loading
     const displayedActions = useMemo(() => {

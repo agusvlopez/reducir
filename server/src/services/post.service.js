@@ -31,7 +31,7 @@ export class PostService {
 
   static async findByUserId({ userId }) {
     try {
-      const user = await UserRepository.findById({ userId });
+      const user = await UserRepository.findById({ id: userId });
       
       if (!user) {
         throw new NotFoundError('Usuario no encontrado');

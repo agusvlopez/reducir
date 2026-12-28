@@ -5,7 +5,7 @@ import { useAddActionToAchievedMutation, useCheckActionProgressQuery } from "../
 
 const SAVE_DELAY = 500;
 
-export function useActionProgress(userId, actionId, carbon) {
+export function useActionProgress(userId, actionId) {
     const [frequency, setFrequency] = useState('EveryDay');
     const [days, setDays] = useState(0);
     const [loadedId, setLoadedId] = useState(null);
@@ -46,7 +46,7 @@ export function useActionProgress(userId, actionId, carbon) {
         setSaveStatus('saving');
 
         const run = async () => {
-            const result = await saveProgress({ userId, actionId, carbon, days: newDays, frequency: newFrequency });
+            const result = await saveProgress({ userId, actionId, days: newDays, frequency: newFrequency });
             if (result.error) {
                 setSaveStatus('error');
                 toast.error('No se pudo guardar tu progreso.');

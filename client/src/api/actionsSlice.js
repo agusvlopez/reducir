@@ -4,7 +4,7 @@ export const actionsSlice = apiSlice.injectEndpoints({
   overrideExisting: false,
   endpoints: (builder) => ({
     getActions: builder.query({
-      query: () => "https://actions-api-0fyh.onrender.com/actions",
+      query: () => "/actions",
       providesTags: ["Actions"]
     }),
     // createAction: builder.mutation({
