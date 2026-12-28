@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useGetUserQuery } from "../../api/apiSlice";
-import ACTIONS from "../../assets/data/actions.json";
+import { useGetActionsQuery } from "../../api/actionsSlice";
 import { Avatar } from "../../components/Base/Avatar";
 import BaseButton from "../../components/Base/BaseButton";
 import { Select } from "../../components/Inputs/Select";
@@ -27,6 +27,7 @@ export function NewPost() {
   const actionsAchievedInUser = userData?.actions_achieved || [];
 
   
+  const { data: ACTIONS = [] } = useGetActionsQuery();
   const achievedActions = actionsAchievedInUser
     .filter((achieved) => achieved.co2ReductionTotal > 0)
     .map((achieved) => {

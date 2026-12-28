@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Avatar } from "../Base/Avatar";
 import BaseButton from "../Base/BaseButton";
 import { Select } from "../Inputs/Select";
-import ACTIONS from "../../assets/data/actions.json";
+import { useGetActionsQuery } from "../../api/actionsSlice";
 import { useAuth } from "../../hooks/useAuth";
 import { useGetUserQuery } from "../../api/apiSlice";
 
@@ -16,6 +16,7 @@ export function NewPostModal({ isOpen, onClose, onSubmit, actionSelectedId }) {
   const { data: userData, isLoading: isUserLoading } = useGetUserQuery(user?._id, { skip: !user?._id });
   const actionsAchievedInUser = userData?.actions_achieved || [];
   
+  const { data: ACTIONS = [] } = useGetActionsQuery();
   const achievedActions = actionsAchievedInUser
     .filter((achieved) => achieved.co2ReductionTotal > 0)
     .map((achieved) => {

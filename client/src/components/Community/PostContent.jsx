@@ -1,4 +1,4 @@
-import ACTIONS from "../../assets/data/actions.json";
+import { useGetActionsQuery } from "../../api/actionsSlice";
 
 
 export function PostContent({
@@ -8,6 +8,7 @@ export function PostContent({
     actionId,
     carbon
 }) {
+    const { data: ACTIONS = [] } = useGetActionsQuery();
     const action = ACTIONS?.find(a => a._id === actionId);
     
     return (

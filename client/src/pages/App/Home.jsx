@@ -1,7 +1,6 @@
 import { Avatar } from "../../components/Base/Avatar";
 import { Pill } from "../../components/Base/Pill";
 import { CarouselCard } from "../../components/Cards/CarouselCard";
-import ACTIONS from "../../assets/data/actions.json";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BaseCarousel } from "../../components/Base/BaseCarousel";
@@ -12,7 +11,7 @@ import { Post } from "../../components/Community/Post";
 import { AchievementCard } from "../../components/Cards/AchievementCard";
 import { useAuth } from "../../hooks/useAuth";
 import { useFollowUserMutation, useGetFollowCountsQuery, useIsFollowingQuery, useUnfollowUserMutation } from "../../api/followSlice";
-import { useGetSavedActionsQuery } from "../../api/actionsSlice";
+import { useGetActionsQuery, useGetSavedActionsQuery } from "../../api/actionsSlice";
 import {Loader} from "../../components/Base/Loader";
 import ButtonLink from "../../components/Base/ButtonLink";
 import GoalStatusCard from "../../components/Cards/GoalStatusCard";
@@ -20,6 +19,7 @@ import GoalStatusCard from "../../components/Cards/GoalStatusCard";
 export function Home() { 
     const { userId } = useParams();
     const { userId: authUserId } = useAuth();
+    const { data: ACTIONS = [] } = useGetActionsQuery();
 
     const { data: userData, isLoading: isUserLoading, isError: isUserError, error: userError} = useGetUserQuery(userId, { skip: !userId });
 
@@ -39,12 +39,6 @@ export function Home() {
     const [ unfollowUser ] = useUnfollowUserMutation();
 
     const [sectionSelected, setSectionSelected] = useState("actionsInProgress");
-
-    // Usamos useGetActionsQuery para obtener todas las acciones
-    //TODO: pasar a un hook ? 
-    //Esto va una vez que acomode la API de actions
-    // const { data: actions, error: isError, isLoading } = useGetActionsQuery();
-    // console.log("actions", actions);
 
     const { data: actionsSaved = [], isLoading: actionsSavedLoading, isError: actionsSavedError } = useGetSavedActionsQuery(
         userId,

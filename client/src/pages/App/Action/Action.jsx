@@ -2,8 +2,9 @@
 // 1. COMPONENTE PRINCIPAL - Action.jsx
 // ============================================
 import { useNavigate, useParams } from "react-router-dom";
-import ACTIONS from "../../../assets/data/actions.json";
+import { useGetActionsQuery } from "../../../api/actionsSlice";
 
+import { Loader } from "../../../components/Base/Loader";
 import ActionHeader from "./components/ActionHeader";
 import ActionContent from "./components/ActionContent";
 import { useAuth } from "../../../hooks/useAuth";
@@ -15,12 +16,21 @@ export function Action() {
     const { id } = useParams();
     const { userId } = useAuth();
     
-    const action = ACTIONS.find(action => action._id === id);
+    const { data: actions = [], isLoading: isLoadingActions, isError: isActionsError } = useGetActionsQuery();
+    const action = actions.find(action => action._id === id);
     
     const actionData = useActionData(userId, id);
     const progressData = useActionProgress(userId, id);
 
     const goBack = () => navigate(-1);
+
+    if (isLoadingActions) {
+        return <Loader />;
+    }
+
+    if (isActionsError) {
+        return <div>No se pudo cargar la acción</div>;
+    }
 
     if (!action) {
         return <div>Acción no encontrada</div>;

@@ -12,6 +12,7 @@ import { configurePassport } from './config/passport.config.js';
 
 // Routers
 import usersRouter from './routes/user.route.js';
+import actionsRouter from './routes/action.route.js';
 import tokensRouter from './routes/token.route.js';
 import postsRouter from './routes/post.route.js';
 import postLikesRouter from './routes/postLike.route.js';
@@ -50,6 +51,7 @@ startMonthlyUpdateJob();
 
 // Routes
 app.use('/users', usersRouter);
+app.use('/actions', actionsRouter);
 app.use('/tokens', tokensRouter);
 app.use('/posts', postsRouter);
 app.use('/post-likes', postLikesRouter);
