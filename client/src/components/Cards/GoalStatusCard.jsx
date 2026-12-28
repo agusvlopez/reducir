@@ -5,7 +5,7 @@ import { GoalProgressCard } from './GoalProgressCard';
 
 export default function GoalStatusCard({ userData, isOwnProfile = true }) {
   const isInactive = userData?.carbonGoal?.status === 'inactive';
-  const hasCarbon = userData?.carbon > 0;
+  const hasCarbon = userData?.carbonFootprintYearly > 0;
 
   return (
     <div className="w-[354px] md:w-[400px] h-fit mx-auto mt-[-70px] bg-[#F5F5F5] rounded-[30px] shadow-lg p-4 ">
