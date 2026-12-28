@@ -38,7 +38,7 @@ export function Home() {
     const [ followUser ] = useFollowUserMutation();
     const [ unfollowUser ] = useUnfollowUserMutation();
 
-    const [sectionSelected, setSectionSelected] = useState("actionsSaved");
+    const [sectionSelected, setSectionSelected] = useState("actionsInProgress");
 
     // Usamos useGetActionsQuery para obtener todas las acciones
     //TODO: pasar a un hook ? 
@@ -55,7 +55,8 @@ export function Home() {
     const habits = userData?.actions_achieved || [];
     const actionsAchieved = habits.filter(habit => habit.progress >= 100);
     const achievedIds = actionsAchieved.map(habit => habit.id);
-    const actionsInProgress = [...new Set([...habits.map(habit => habit.id), ...actionsSaved])]
+    const actionsInProgress = habits
+        .map(habit => habit.id)
         .filter(actionId => !achievedIds.includes(actionId));
 
     const handleSections = (value) => {
@@ -203,18 +204,19 @@ export function Home() {
 
             {isOwnProfile &&
                 <section className="mt-[40px] flex gap-4 overflow-x-auto pl-6 lg:pl-0 pb-2">
-                    <Pill className="flex-shrink-0" text="Acciones en proceso" onClick={() => handleSections('actionsSaved')} isActive={sectionSelected === 'actionsSaved'} />
+                    <Pill className="flex-shrink-0" text="Acciones en proceso" onClick={() => handleSections('actionsInProgress')} isActive={sectionSelected === 'actionsInProgress'} />
+                    <Pill className="flex-shrink-0" text="Acciones favoritas" onClick={() => handleSections('actionsSaved')} isActive={sectionSelected === 'actionsSaved'} />
                     <Pill className="flex-shrink-0" text="Acciones logradas" onClick={() => handleSections('actionsAchieved')} isActive={sectionSelected === 'actionsAchieved'}/>
                     <Pill className="flex-shrink-0" text="Mis publicaciones" onClick={() => handleSections('posts')} isActive={sectionSelected === 'posts'}/>
                     <Pill className="flex-shrink-0" text="Publicaciones guardadas" onClick={() => handleSections('postLikes')} isActive={sectionSelected === 'postLikes'}/>                    
                 </section>
             }
 
-            {sectionSelected === 'actionsSaved' && isOwnProfile &&            
+            {sectionSelected === 'actionsInProgress' && isOwnProfile &&            
             <section className="mt-[40px] px-6 flex flex-col gap-4">
                 <div>
                     <h2 className="text-[20px] font-semibold">Mis acciones en proceso</h2>
-                    <p className="text-sm">Acciones que empezaste o guardaste para hacer cuando te sientas listo/a.</p>
+                    <p className="text-sm">Acciones que empezaste este mes y todavía no completaste.</p>
                 </div>
                 <Link to={"/app/actions"} className="font-semibold text-[#005840] flex items-center gap-2 hover:underline w-max">
                 <svg width="20" height="20" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -234,13 +236,57 @@ export function Home() {
 
                 <BaseCarousel>
                     {/* TODO: USE SWIPER */}
+                    {actionsInProgress.map((actionId) => {
+                        const savedAction = ACTIONS?.find(a => a._id === actionId);
+
+                        if (!savedAction) return null;
+
+                        return (
+                            <CarouselCard
+                                key={savedAction._id}
+                                actionId={savedAction._id}
+                                title={savedAction?.title}
+                                imageSrc={savedAction?.image?.url}
+                                imageAlt={savedAction?.title}
+                                className="mt-4"
+                            />
+                        );
+                    })}
+                </BaseCarousel>
+            </section>
+            }
+
+            {sectionSelected === 'actionsSaved' && isOwnProfile &&            
+            <section className="mt-[40px] px-6 flex flex-col gap-4">
+                <div>
+                    <h2 className="text-[20px] font-semibold">Mis acciones favoritas</h2>
+                    <p className="text-sm">Opciones guardadas para hacer cuando te sientas listo/a.</p>
+                </div>
+                <Link to={"/app/actions"} className="font-semibold text-[#005840] flex items-center gap-2 hover:underline w-max">
+                <svg width="20" height="20" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="7.5" cy="7.5" r="7.5" fill="#005840"/>
+                <path d="M7.5 4.875V10.125M4.875 7.5H10.125" stroke="#F1EDEC" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Agregar una acción
+                </Link>
+
+                {actionsSaved.length === 0 &&
+                    <div className="text-center py-8">
+                        <p className="text-gray-600 font-medium mb-2">
+                            No tenés acciones favoritas
+                        </p>
+                    </div>
+                }
+
+                <BaseCarousel>
+                    {/* TODO: USE SWIPER */}
                     {actionsSavedLoading && (
                         <Loader />
                     )}
                     {actionsSavedError && (
                         <p className="text-red-500">Error al cargar las acciones</p>
                     )}
-                    {actionsInProgress.map((actionId) => {
+                    {actionsSaved.map((actionId) => {
                         const savedAction = ACTIONS?.find(a => a._id === actionId);
 
                         if (!savedAction) return null;
