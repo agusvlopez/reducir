@@ -28,7 +28,12 @@ export function NewPost() {
 
   
   const achievedActions = actionsAchievedInUser
-    .map((achieved) => ACTIONS.find(a => a._id === achieved.id))
+    .filter((achieved) => achieved.co2ReductionTotal > 0)
+    .map((achieved) => {
+      const action = ACTIONS.find(a => a._id === achieved.id);
+      // Se publica lo reducido este mes, no el valor de una sola vez
+      return action && { ...action, carbon: achieved.co2ReductionTotal };
+    })
     .filter(Boolean);
 
   const selectedAction = achievedActions?.find(action => action._id === selectedActionId || action._id == selectedActionId);

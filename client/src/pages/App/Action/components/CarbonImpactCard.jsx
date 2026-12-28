@@ -12,14 +12,14 @@ export default function CarbonImpactCard({ carbon, isActionAchieved }) {
                         {isActionAchieved ? 'Impacto logrado' : 'Impacto potencial'}
                     </p>
                     <p className="text-2xl font-bold text-[#005840]">
-                        -{carbon} kg CO₂
+                        -{carbon} kg CO₂ por vez
                     </p>
                 </div>
             </div>
             <p className="text-gray-600 text-sm">
                 {isActionAchieved 
                     ? '¡Felicitaciones! Ya redujiste esta cantidad de emisiones.' 
-                    : 'Al completar esta acción, reducirás esta cantidad de emisiones.'}
+                    : 'Cada vez que la marques, reducís esta cantidad de emisiones.'}
             </p>
         </div>
     );

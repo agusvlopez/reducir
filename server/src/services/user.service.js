@@ -145,10 +145,11 @@ export class UserService {
       throw new ValidationError('Datos de progreso inválidos.');
     }
 
-    const progress = (Math.min(days, target) / target) * 100;
+    const times = Math.min(days, target);
+    const progress = (times / target) * 100;
 
     await resetMonthlyHabits({ _id: userId });
-    return saveHabit({ userId, actionId, frequency, progress, carbon });
+    return saveHabit({ userId, actionId, frequency, progress, times, carbon });
   }
 
   static async checkActionProgress({ userId, actionId }) {
