@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Avatar } from "../Base/Avatar";
 import BaseButton from "../Base/BaseButton";
 import { Select } from "../Inputs/Select";
-import ACTIONS from "../../assets/data/greenSteps.actions.json";
+import ACTIONS from "../../assets/data/actions.json";
 import { useAuth } from "../../hooks/useAuth";
 import { useGetUserQuery } from "../../api/apiSlice";
 
@@ -16,9 +16,9 @@ export function NewPostModal({ isOpen, onClose, onSubmit, actionSelectedId }) {
   const { data: userData, isLoading: isUserLoading } = useGetUserQuery(user?._id, { skip: !user?._id });
   const actionsAchievedInUser = userData?.actions_achieved || [];
   
-  const achievedActions = actionsAchievedInUser?.map((actionId) => {
-    return ACTIONS?.find(a => a._id === actionId);
-  }).filter(Boolean);
+  const achievedActions = actionsAchievedInUser
+    .map((achieved) => ACTIONS.find(a => a._id === achieved.id))
+    .filter(Boolean);
 
   const selectedAction = achievedActions?.find(action => action._id === selectedActionId);
 
@@ -62,7 +62,7 @@ export function NewPostModal({ isOpen, onClose, onSubmit, actionSelectedId }) {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await onSubmit(e, selectedImage, selectedActionId, selectedAction?.carbon, selectedAction?.category);
+      await onSubmit(e, selectedImage, selectedActionId, selectedAction?.carbon, selectedAction?.category.toLowerCase());
     } catch (error) {
       console.error('Error al publicar:', error);
     } finally {
@@ -133,6 +133,9 @@ export function NewPostModal({ isOpen, onClose, onSubmit, actionSelectedId }) {
                   // isRequired
                   className="mb-1"
                 />
+                {!isUserLoading && achievedActions.length === 0 && (
+                  <p className="text-xs text-gray-600">Primero completá una acción para poder publicarla.</p>
+                )}
               </div>
             </div>
             <textarea
@@ -203,6 +206,7 @@ export function NewPostModal({ isOpen, onClose, onSubmit, actionSelectedId }) {
                 type="submit"
                 color="green"
                 isLoading={isLoading}
+                isDisabled={!selectedAction || isLoading}
               >
                 Publicar
               </BaseButton>

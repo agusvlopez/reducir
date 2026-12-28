@@ -1,4 +1,4 @@
-import ACTIONS from "../../assets/data/greenSteps.actions.json";
+import ACTIONS from "../../assets/data/actions.json";
 
 
 export function PostContent({

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useGetUserQuery } from "../../api/apiSlice";
-import { useGetActionsQuery } from "../../api/actionsSlice";
+import ACTIONS from "../../assets/data/actions.json";
 import { Avatar } from "../../components/Base/Avatar";
 import BaseButton from "../../components/Base/BaseButton";
 import { Select } from "../../components/Inputs/Select";
@@ -23,14 +23,13 @@ export function NewPost() {
   const { user } = useAuth();
   const { addPost } = usePosts();
 
-  const {data: actions, error: actionsError, isError: isActionsError, isLoading: isLoadingActions } = useGetActionsQuery();
   const { data: userData, isLoading: isUserLoading } = useGetUserQuery(user?._id, { skip: !user?._id });
   const actionsAchievedInUser = userData?.actions_achieved || [];
 
   
-  const achievedActions = actionsAchievedInUser?.map((actionId) => {
-    return actions?.find(a => a._id === actionId);
-  }).filter(Boolean);
+  const achievedActions = actionsAchievedInUser
+    .map((achieved) => ACTIONS.find(a => a._id === achieved.id))
+    .filter(Boolean);
 
   const selectedAction = achievedActions?.find(action => action._id === selectedActionId || action._id == selectedActionId);
 
@@ -75,9 +74,11 @@ export function NewPost() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      const response = await addPost(e, selectedImage, selectedActionId, selectedAction?.carbon, selectedAction?.category);
+      const response = await addPost(e, selectedImage, selectedActionId, selectedAction?.carbon, selectedAction?.category.toLowerCase());
 
-      navigate(`/app/${userData?._id}/post/${response._id}`);
+      if (response) {
+        navigate(`/app/${userData?._id}/post/${response._id}`);
+      }
       
     } catch (error) {
       console.error('Error al publicar:', error);
@@ -211,6 +212,7 @@ export function NewPost() {
                 type="submit"
                 color="green"
                 isLoading={isLoading}
+                isDisabled={!selectedAction || isLoading}
               >
                 Publicar
               </BaseButton>
