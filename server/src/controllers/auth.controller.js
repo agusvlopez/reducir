@@ -1,7 +1,11 @@
 export class AuthController {
   static googleCallback(req, res) {
     try {
-      const { accessToken, refreshToken, user } = req.user;
+      const { accessToken, refreshToken, user, error } = req.user;
+
+      if (error) {
+        return res.redirect(`http://localhost:5173/login?error=${error}`);
+      }
 
       res
         .cookie('refreshToken', refreshToken, {

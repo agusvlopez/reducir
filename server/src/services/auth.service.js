@@ -6,28 +6,32 @@ import { TokenService } from './token.service.js';
 export class AuthService {
   static async handleGoogleAuth(profile) {
     try {
-      // Buscar usuario existente
-      let user = await AuthRepository.findUserByGoogleIdOrEmail(
-        profile.id,
-        profile.emails[0].value
-      );
-      
+      const email = profile.emails[0].value;
+
+      if (profile._json?.email_verified === false) {
+        return { error: 'email_not_verified' };
+      }
+
+      let user = await AuthRepository.findByGoogleId(profile.id);
+
+      if (user?.isDeleted) {
+        return { error: 'account_deleted' };
+      }
+
       if (!user) {
-        // Crear nuevo usuario
+        // No se vincula automáticamente: el registro no verifica emails, así que
+        // la cuenta existente podría haberla creado otra persona
+        if (await AuthRepository.findActiveByEmail(email)) {
+          return { error: 'account_exists' };
+        }
+
         user = await AuthRepository.createGoogleUser({
           name: profile.displayName,
-          username: profile.emails[0].value.split('@')[0],
-          email: profile.emails[0].value,
+          username: email.split('@')[0],
+          email,
           googleId: profile.id,
           image: profile.photos[0]?.value,
         });
-      } else if (!user.googleId) {
-        // Vincular cuenta de Google a usuario existente
-        user = await AuthRepository.linkGoogleAccount(
-          user,
-          profile.id,
-          profile.photos[0]?.value
-        );
       }
       
       // Generar tokens JWT

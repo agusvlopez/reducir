@@ -1,13 +1,12 @@
 import User from '../models/User.js';
 
 export class AuthRepository {
-  static async findUserByGoogleIdOrEmail(googleId, email) {
-    return await User.findOne({ 
-      $or: [
-        { googleId },
-        { email }
-      ]
-    });
+  static async findByGoogleId(googleId) {
+    return await User.findOne({ googleId });
+  }
+
+  static async findActiveByEmail(email) {
+    return await User.exists({ email, isDeleted: false });
   }
 
   static async createGoogleUser(userData) {
@@ -18,13 +17,5 @@ export class AuthRepository {
       googleId: userData.googleId,
       image: userData.image,
     });
-  }
-
-  static async linkGoogleAccount(user, googleId, image) {
-    user.googleId = googleId;
-    if (!user.image && image) {
-      user.image = image;
-    }
-    return await user.save();
   }
 }
