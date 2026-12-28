@@ -2,15 +2,25 @@ import { Heading } from "../../components/Base/Heading";
 import BaseInput from "../../components/Inputs/BaseInput";
 import BaseButton from "../../components/Base/BaseButton";
 import { EntryAppLayout } from "../../layouts/EntryAppLayout";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { userLoginSchema } from "../../utils/formSchemas";
 
 
+// Motivos por los que puede fallar el ingreso con Google
+const googleErrors = {
+    account_exists: 'Ya existe una cuenta con este email. Ingresá con tu contraseña.',
+    account_deleted: 'Esta cuenta fue eliminada.',
+    email_not_verified: 'Tu email de Google no está verificado.',
+    auth_failed: 'No se pudo iniciar sesión con Google.'
+};
+
 export function Login() {
     const { handleLogin } = useAuth();
+    const [searchParams] = useSearchParams();
+    const googleError = googleErrors[searchParams.get('error')];
 
     // React hook form
     const { 
@@ -38,6 +48,12 @@ export function Login() {
                     weight="semibold"
                     color="green"
                 >Iniciar sesión</Heading>
+
+                {googleError && (
+                    <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-600">
+                        {googleError}
+                    </p>
+                )}
                 
                 <form 
                 className="flex flex-col mt-4"
