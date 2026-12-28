@@ -60,6 +60,7 @@ export const actionsSlice = apiSlice.injectEndpoints({
         method: "PATCH",
         body: data
       }),
+      invalidatesTags: (result, error, { userId }) => [{ type: 'User', id: userId }],
     }),
     checkActionProgress: builder.query({
       query: ({ userId, actionId }) => 
