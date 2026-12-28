@@ -205,11 +205,8 @@ export class UserController {
       
       const result = await UserService.checkActionProgress({ userId, actionId });
       
-      if (result) {
-        return res.status(200).json(result);
-      } else {
-        return res.status(404).json({ message: 'Progress not found for this action.' });
-      }
+      // Una acción sin progreso todavía no es un error
+      return res.status(200).json(result ?? null);
     } catch (error) {
       console.error('Error al verificar progreso:', error);
       return res.status(500).json({ message: 'Internal server error' });
