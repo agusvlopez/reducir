@@ -1,3 +1,4 @@
+import { resetMonthlyHabits } from './habit.repository.js';
 import mongoose from "mongoose";
 import cloudinary from "../config/cloudinary.js";
 import User from "../models/User.js";
@@ -89,6 +90,7 @@ export class UserRepository {
 
   static async findById({ id }) {
     try {
+      await resetMonthlyHabits({ _id: id });
       const user = await User.findById(id)
         .select('-password -__v')
         .lean();
@@ -114,8 +116,13 @@ export class UserRepository {
     try {
       const currentMonth = new Date().toISOString().slice(0, 7); // "2025-11"
 
+      await resetMonthlyHabits({ _id: userId });
       const user = await User.findById(userId);     
       if (!user) return null;
+
+      // El test da la huella base: se descuentan los hábitos ya registrados este mes
+      const habitsReduction = user.actions_achieved.reduce((sum, h) => sum + (h.co2ReductionTotal || 0), 0);
+      carbonFootprintMonthly = Math.max(0, carbonFootprintMonthly - habitsReduction);
       
       // Calcular la reducción respecto al mes anterior
       let reduction = 0;
@@ -243,65 +250,6 @@ export class UserRepository {
   //TODO: pasar logica a service, aca solo manejar la conexion con la bbdd
 
   //este estoy usando:
-  static async upsertActionProgress({ userId, actionId, frequency, progress = 0, carbon = 0, newCarbonMonthly }) {
-    try {
-      const user = await User.findById(userId);
-      if (!user) {
-        throw new Error('Usuario no encontrado');
-      }
-      
-      const actionIndex = user.actions_achieved.findIndex(
-        action => action.id === actionId || action.id?.toString() === actionId?.toString()
-      );
-
-      let updatedUser;
-      
-      if (actionIndex === -1) {
-        // Action not present, add it.
-        // The carbon reduction is newCarbonMonthly.
-        updatedUser = await User.findByIdAndUpdate(
-          userId,
-          { 
-            $addToSet: { 
-              actions_achieved: {
-                id: actionId,
-                frequency: frequency,
-                progress: progress,
-                co2ReductionPerAction: carbon,
-                co2ReductionTotal: newCarbonMonthly || 0
-              }
-            },
-            $inc: { carbonFootprintMonthly: -(newCarbonMonthly || 0) }
-          },
-          { new: true, runValidators: true }
-        );
-      } else {
-        // Action is present, update it.
-        const oldReduction = user.actions_achieved[actionIndex].co2ReductionTotal || 0;
-        const delta = (newCarbonMonthly || 0) - oldReduction;
-
-        updatedUser = await User.findByIdAndUpdate(
-          userId,
-          {
-            $set: {
-              [`actions_achieved.${actionIndex}.frequency`]: frequency,
-              [`actions_achieved.${actionIndex}.progress`]: progress,
-              [`actions_achieved.${actionIndex}.co2ReductionTotal`]: newCarbonMonthly || 0,
-            },
-            $inc: { carbonFootprintMonthly: -delta }
-          },
-          { new: true, runValidators: true }
-        );
-      }
-      
-      return updatedUser;
-      
-    } catch (error) {
-      console.error('Error en upsertActionProgress:', error);
-      throw error;
-    }
-  }
-
   // ❗❗
   //todo: check if delete
   // ❗❗
@@ -357,6 +305,7 @@ export class UserRepository {
 
   static async checkActionProgress({ userId, actionId }) {
     try {
+      await resetMonthlyHabits({ _id: userId });
       const user = await User.findById(userId);
       
       if (!user) {

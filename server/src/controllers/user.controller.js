@@ -180,9 +180,9 @@ export class UserController {
   //este estoy usando:
   static async upsertActionProgress(req, res) {
     try {
-      const { userId, actionId, frequency, progress = 0, carbon = 0, newCarbonMonthly } = req.body;
+      const { userId, actionId, frequency, days, carbon } = req.body;
       
-      const result = await UserService.upsertActionProgress({ userId, actionId, frequency, progress, carbon, newCarbonMonthly });  
+      const result = await UserService.upsertActionProgress({ userId, actionId, frequency, days, carbon });  
       
       return res.status(200).json({
         success: true,
@@ -191,6 +191,9 @@ export class UserController {
       });
     }
     catch (error) {
+      if (error instanceof ValidationError) {
+        return res.status(400).json({ message: error.message });
+      }
       console.error('Error al actualizar progreso:', error);
       return res.status(500).json({ message: 'Error al actualizar progreso' });
     }

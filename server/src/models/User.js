@@ -7,7 +7,8 @@ const HabitSchema = new mongoose.Schema({
   frequency: { type: String, enum: ['EveryDay', 'SixAWeek', 'FiveAWeek', 'FourAWeek', 'ThreeAWeek', 'TwoAWeek', 'OnceAWeek', 'OnceAFortnight', 'OnceAMonth'], required: true },
   progress: { type: Number, default: 0 },
   co2ReductionPerAction: { type: Number, default: 0 },
-  co2ReductionTotal: { type: Number, default: 0 }
+  co2ReductionTotal: { type: Number, default: 0 },
+  month: { type: String } // mes del progreso, formato "2026-12"
 }, { _id: false });
 
 
