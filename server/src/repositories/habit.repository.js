@@ -89,7 +89,7 @@ export const resetMonthlyHabits = (filter = {}) => {
         }
       }
     ],
-    { timestamps: false }
+    { timestamps: false, updatePipeline: true }
   );
 };
 
@@ -165,6 +165,6 @@ export const saveHabit = ({ userId, actionId, frequency, progress, times, carbon
       },
       { $unset: 'previous' }
     ],
-    { new: true }
+    { returnDocument: 'after', updatePipeline: true }
   ).select('-password -__v');
 };

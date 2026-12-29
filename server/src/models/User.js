@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import findOrCreate from 'mongoose-findorcreate';
 
 
 const HabitSchema = new mongoose.Schema({
@@ -87,7 +86,6 @@ const UserSchema = new mongoose.Schema({
   }
 });
 
-UserSchema.plugin(findOrCreate);
 
 const User = mongoose.model('User', UserSchema);
 

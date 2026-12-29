@@ -62,7 +62,7 @@ export class UserRepository {
       const user = await User.findByIdAndUpdate(
         userId,
         { $set: updateData },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
 
       const userInfo ={
@@ -151,7 +151,7 @@ export class UserRepository {
               [`monthlyFootprints.${existingMonthIndex}.reduction`]: reduction
             }
           },
-          { new: true, runValidators: true }
+          { returnDocument: 'after', runValidators: true }
         );
       } else {
         // Si no existe, agregamos una nueva entrada
@@ -170,7 +170,7 @@ export class UserRepository {
               }
             }
           },
-          { new: true, runValidators: true }
+          { returnDocument: 'after', runValidators: true }
         );
       }
       
@@ -200,14 +200,14 @@ export class UserRepository {
           updatedUser = await User.findByIdAndUpdate(
               userId,
               { $pull: { actions_saved: actionId } },
-              { new: true, runValidators: true }
+              { returnDocument: 'after', runValidators: true }
           );
       } else {
           // Add to favorites
           updatedUser = await User.findByIdAndUpdate(
               userId,
               { $addToSet: { actions_saved: actionId } },
-              { new: true, runValidators: true }
+              { returnDocument: 'after', runValidators: true }
           );
       }
       
@@ -258,7 +258,7 @@ export class UserRepository {
       const updatedUser = User.findByIdAndUpdate(
         userId,
         { $addToSet: { actions_achieved: actionAchieved } },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       
       return updatedUser;
@@ -293,7 +293,7 @@ export class UserRepository {
             [`actions_achieved.${actionIndex}.progress`]: progress
           }
         },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       
       return updatedUser;
@@ -357,7 +357,7 @@ export class UserRepository {
       const updatedUser = await User.findByIdAndUpdate(
         userId,
         updateQuery,
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       
       return updatedUser;
@@ -371,7 +371,7 @@ export class UserRepository {
       return await User.findByIdAndUpdate(
         userId,
         { $pull: { actions_saved: actionId } },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
     } catch (error) {
       throw error;
@@ -434,7 +434,7 @@ export class UserRepository {
       const updatedUser = await User.findByIdAndUpdate(
         userId,
         { carbonGoal },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       return updatedUser;
     } catch (error) {
@@ -467,7 +467,7 @@ export class UserRepository {
       const user = await User.findByIdAndUpdate(
         userId,
         { isDeleted: true },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
 
       return user;

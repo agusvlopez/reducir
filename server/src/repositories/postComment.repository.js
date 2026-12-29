@@ -82,7 +82,7 @@ export class PostCommentRepository {
     return await PostComment.findByIdAndUpdate(
       commentId,
       { $inc: { likesCount: 1 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
   }
 
@@ -90,7 +90,7 @@ export class PostCommentRepository {
     return await PostComment.findByIdAndUpdate(
       commentId,
       { $inc: { likesCount: -1 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
   }
 }

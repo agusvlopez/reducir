@@ -58,7 +58,7 @@ export class PostRepository {
       const updatedPost = await Post.findOneAndUpdate(
         { userId, actionId },
         updateData,
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
 
       return updatedPost;
@@ -169,7 +169,7 @@ export class PostRepository {
           isDeleted: false 
         },
         { isDeleted: true },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       
       if (!updatedPost) {
@@ -207,7 +207,7 @@ export class PostRepository {
       const updatedPost = await Post.findByIdAndUpdate(
         postId,
         { $inc: { likesCount: 1 } },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       if(updatedPost === null) {       
         throw new NotFoundError('No se encontró el post');
@@ -230,7 +230,7 @@ export class PostRepository {
       const updatedPost = await Post.findOneAndUpdate(
         { _id: postId, likesCount: { $gt: 0 } }, // solo si > 0
         { $inc: { likesCount: -1 } },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
 
       if(updatedPost === null) {       
@@ -253,7 +253,7 @@ export class PostRepository {
     return await Post.findByIdAndUpdate(
       postId,
       { $inc: { commentsCount: 1 } },
-      { new: true } // Retorna el documento actualizado
+      { returnDocument: 'after' } // Retorna el documento actualizado
     );
   }
 
@@ -261,7 +261,7 @@ export class PostRepository {
     return await Post.findByIdAndUpdate(
       postId,
       { $inc: { commentsCount: -1 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
   }
   
