@@ -1,3 +1,4 @@
+import { baseURL } from "../../utils/axios";
 import { Heading } from "../../components/Base/Heading";
 import BaseInput from "../../components/Inputs/BaseInput";
 import BaseButton from "../../components/Base/BaseButton";
@@ -99,7 +100,7 @@ export function Login() {
 
                 {/* Botón de Google mejorado */}
                 <a 
-                    href="http://localhost:3000/auth/google"
+                    href={`${baseURL}/auth/google`}
                     className="w-full inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-white text-gray font-semibold rounded-[30px] border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md transition-all duration-200 shadow-sm group"
                 >
                     <svg className="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24">

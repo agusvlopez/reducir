@@ -9,7 +9,6 @@ export const actionsSlice = apiSlice.injectEndpoints({
     }),
     // createAction: builder.mutation({
     //   query: (newAction) => ({
-    //     url: "https://actions-api-0fyh.onrender.com/actions",
     //     method: "POST",
     //     body: newAction,
     //   }),
@@ -17,7 +16,7 @@ export const actionsSlice = apiSlice.injectEndpoints({
     // }),
     toggleSavedAction: builder.mutation({
       query: (ids) => ({
-        url: "http://localhost:3000/users/toggle-favorite-action",
+        url: "/users/toggle-favorite-action",
         method: "PATCH",
         body: ids
       }),
@@ -28,14 +27,14 @@ export const actionsSlice = apiSlice.injectEndpoints({
     }),
     checkSavedAction: builder.query({
       query: ({ userId, actionId }) => 
-        `http://localhost:3000/users/${userId}/favorite-actions/${actionId}`,
+        `/users/${userId}/favorite-actions/${actionId}`,
       providesTags: (result, error, { actionId }) => [
         { type: 'UserFavorites', id: actionId },
         'Actions'
       ]
     }),
     getSavedActions: builder.query({
-      query: (userId) => `http://localhost:3000/users/${userId}/favorite-actions`,
+      query: (userId) => `/users/${userId}/favorite-actions`,
       providesTags: (result, error, userId) => [
         { type: 'UserFavorites', id: userId },
         { type: 'User', id: userId }
@@ -43,7 +42,7 @@ export const actionsSlice = apiSlice.injectEndpoints({
     }),
     updateActionProgress: builder.mutation({
       query: ({ userId, actionId, progress }) => ({
-        url: `http://localhost:3000/users/${userId}/achieved-actions/${actionId}/progress`,
+        url: `/users/${userId}/achieved-actions/${actionId}/progress`,
         method: 'PATCH',
         body: { progress },
       }),
@@ -56,7 +55,7 @@ export const actionsSlice = apiSlice.injectEndpoints({
     //este estoy usando:
     addActionToAchieved: builder.mutation({
       query: (data) => ({
-        url: "http://localhost:3000/users/add-action-to-achieved",
+        url: "/users/add-action-to-achieved",
         method: "PATCH",
         body: data
       }),
@@ -64,11 +63,11 @@ export const actionsSlice = apiSlice.injectEndpoints({
     }),
     checkActionProgress: builder.query({
       query: ({ userId, actionId }) => 
-        `http://localhost:3000/users/check-action-progress/${userId}/${actionId}`,
+        `/users/check-action-progress/${userId}/${actionId}`,
     }),
     addAchievedAction: builder.mutation({
       query: (data) => ({
-        url: "http://localhost:3000/users/add-achieved-action",
+        url: "/users/add-achieved-action",
         method: "PATCH",
         body: data
       }),
@@ -79,7 +78,7 @@ export const actionsSlice = apiSlice.injectEndpoints({
     }),
     checkAchievedAction: builder.query({
       query: ({ userId, actionId }) => 
-        `http://localhost:3000/users/${userId}/achieved-actions/${actionId}`,
+        `/users/${userId}/achieved-actions/${actionId}`,
       providesTags: (result, error, { userId, actionId }) => [
         { type: 'UserFavorites', id: actionId },
         { type: 'User', id: userId },
@@ -87,14 +86,14 @@ export const actionsSlice = apiSlice.injectEndpoints({
       ]
     }),
     getAchievedActions: builder.query({
-      query: (userId) => `http://localhost:3000/users/${userId}/achieved-actions`,
+      query: (userId) => `/users/${userId}/achieved-actions`,
       providesTags: (result, error, userId) => [
         { type: 'UserFavorites', id: `achieved-${userId}` },
         { type: 'User', id: userId }
       ]
     }),
     checkCarbon: builder.query({
-      query: ({ userId }) => `http://localhost:3000/users/${userId}/carbon`,
+      query: ({ userId }) => `/users/${userId}/carbon`,
       providesTags: (result, error, { userId }) => [
         { type: 'User', id: userId }
       ]

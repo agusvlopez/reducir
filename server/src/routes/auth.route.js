@@ -1,3 +1,4 @@
+import { APP_URL } from "../config.js";
 import express from 'express';
 import passport from 'passport';
 import { AuthController } from '../controllers/auth.controller.js';
@@ -15,7 +16,7 @@ authRouter.get(
   '/google/callback', 
   passport.authenticate('google', { 
     session: false,
-    failureRedirect: 'http://localhost:5173/login' 
+    failureRedirect: `${APP_URL}/login` 
   }), 
   AuthController.googleCallback
 );

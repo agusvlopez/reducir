@@ -1,10 +1,11 @@
+import { APP_URL } from "../config.js";
 export class AuthController {
   static googleCallback(req, res) {
     try {
       const { accessToken, refreshToken, user, error } = req.user;
 
       if (error) {
-        return res.redirect(`http://localhost:5173/login?error=${error}`);
+        return res.redirect(`${APP_URL}/login?error=${error}`);
       }
 
       res
@@ -14,10 +15,10 @@ export class AuthController {
           secure: true,
           maxAge: 7 * 24 * 60 * 60 * 1000
         })
-        .redirect(`http://localhost:5173/app/home/${user._id}`);
+        .redirect(`${APP_URL}/app/home/${user._id}`);
     } catch (error) {
       console.error('Error in Google callback:', error);
-      res.redirect('http://localhost:5173/login?error=auth_failed');
+      res.redirect(`${APP_URL}/login?error=auth_failed`);
     }
   }
 
@@ -28,7 +29,7 @@ export class AuthController {
         console.error('Error during logout:', err);
         return res.status(500).json({ error: 'Error al cerrar sesión' });
       }
-      res.redirect('http://localhost:5173/login');
+      res.redirect(`${APP_URL}/login`);
     });
   }
 }
