@@ -19,7 +19,7 @@ export class PostLikeRepository {
       const updatedPost = await Post.findByIdAndUpdate(
         postId,
         { $inc: { likesCount: 1 } },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       
       if(updatedPost === null) {       
@@ -84,7 +84,7 @@ export class PostLikeRepository {
       const updatedPost = await Post.findByIdAndUpdate(
         postId,
         { $inc: { likesCount: -1 } },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       
       if(postLike === null) {
@@ -108,7 +108,7 @@ export class PostLikeRepository {
         const updatedPost = await Post.findByIdAndUpdate(
           postId,
           { $inc: { likesCount: -1 } },
-          { new: true, runValidators: true }
+          { returnDocument: 'after', runValidators: true }
         );
       } else {
         await PostLike.create({ userId, postId });
@@ -116,7 +116,7 @@ export class PostLikeRepository {
         const updatedPost = await Post.findByIdAndUpdate(
           postId,
           { $inc: { likesCount: 1 } },
-          { new: true, runValidators: true }
+          { returnDocument: 'after', runValidators: true }
         );
       }
 
