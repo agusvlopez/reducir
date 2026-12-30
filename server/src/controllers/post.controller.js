@@ -22,8 +22,8 @@ export class PostController {
       const user = await UserService.findById({ id: req.user.id });
       const habit = user.actions_achieved?.find((h) => h.id === actionId);
 
-      if (!action || !(habit?.co2ReductionTotal > 0)) {
-        throw new ValidationError('Primero registrá progreso en esa acción.');
+      if (!action || !(habit?.progress >= 100)) {
+        throw new ValidationError('Primero completá el objetivo del mes de esa acción.');
       }
 
       const userInfo = await getUserInfo(req.user.id);

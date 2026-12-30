@@ -50,6 +50,12 @@ configurePassport();
 startMonthlyUpdateJob();
 
 // Routes
+// Los datos cambian seguido y son de cada usuario: que nadie los guarde en caché
+app.use((_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 app.use('/users', usersRouter);
 app.use('/actions', actionsRouter);
 app.use('/tokens', tokensRouter);
