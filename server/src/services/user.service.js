@@ -143,7 +143,8 @@ export class UserService {
       throw new ValidationError('Frecuencia inválida.');
     }
     const action = findAction(actionId);
-    if (!action || !Number.isInteger(days) || days < 0) {
+    if (!action || !Number.isInteger(days) || days < 0
+      || (action.allowedFrequencies && !action.allowedFrequencies.includes(frequency))) {
       throw new ValidationError('Datos de progreso inválidos.');
     }
 

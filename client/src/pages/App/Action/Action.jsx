@@ -18,9 +18,9 @@ export function Action() {
     
     const { data: actions = [], isLoading: isLoadingActions, isError: isActionsError } = useGetActionsQuery();
     const action = actions.find(action => action._id === id);
+    const progressData = useActionProgress(userId, id, action?.allowedFrequencies);
     
     const actionData = useActionData(userId, id);
-    const progressData = useActionProgress(userId, id);
 
     const goBack = () => navigate(-1);
 

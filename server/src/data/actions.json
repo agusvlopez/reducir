@@ -5,43 +5,21 @@
     "category": "Reciclaje",
     "carbon": 2,
     "description": "Deposita botellas plásticas en el contenedor de reciclaje para reducir residuos y emisiones.",
-    "image": { 
-      "url": "https://res.cloudinary.com/ditkcgisx/image/upload/v1757544236/andar-en-bicicleta_ssrmpj.webp"
+    "image": {
+      "url": "/actions/reciclar-botellas.svg"
     },
-    "imageAlt": "Persona reciclando botellas plásticas",
-    "frequencies": [
-      { "type": "EveryDay", "timesPerMonth": 30, "carbon": 60 },
-      { "type": "SixAWeek", "timesPerMonth": 24, "carbon": 48 },
-      { "type": "FiveAWeek", "timesPerMonth": 20, "carbon": 40 },
-      { "type": "FourAWeek", "timesPerMonth": 16, "carbon": 32 },
-      { "type": "ThreeAWeek", "timesPerMonth": 12, "carbon": 24 },
-      { "type": "TwiceAWeek", "timesPerMonth": 8, "carbon": 16 },
-      { "type": "OnceAWeek", "timesPerMonth": 4, "carbon": 8 },
-      { "type": "OnceAFortnight", "timesPerMonth": 2, "carbon": 4 },
-      { "type": "OnceAMonth", "timesPerMonth": 1, "carbon": 2 }
-    ]
+    "imageAlt": "Reciclar botellas plásticas"
   },
   {
     "_id": "68c2063372a141eb4a77c0e5",
     "title": "Usar transporte público",
-    "category": "Agua",
+    "category": "Transporte",
     "carbon": 5,
     "description": "Desplázate en autobús o metro en vez de usar auto particular para disminuir tu huella de carbono.",
-    "image": { 
-      "url": "https://res.cloudinary.com/ditkcgisx/image/upload/v1757544236/andar-en-bicicleta_ssrmpj.webp"
+    "image": {
+      "url": "/actions/transporte-publico.svg"
     },
-    "imageAlt": "Autobús ecológico en la ciudad",
-    "frequencies": [
-      { "type": "EveryDay", "timesPerMonth": 30, "carbon": 150 },
-      { "type": "SixAWeek", "timesPerMonth": 24, "carbon": 120 },
-      { "type": "FiveAWeek", "timesPerMonth": 20, "carbon": 100 },
-      { "type": "FourAWeek", "timesPerMonth": 16, "carbon": 80 },
-      { "type": "ThreeAWeek", "timesPerMonth": 12, "carbon": 60 },
-      { "type": "TwiceAWeek", "timesPerMonth": 8, "carbon": 40 },
-      { "type": "OnceAWeek", "timesPerMonth": 4, "carbon": 20 },
-      { "type": "OnceAFortnight", "timesPerMonth": 2, "carbon": 10 },
-      { "type": "OnceAMonth", "timesPerMonth": 1, "carbon": 5 }
-    ]
+    "imageAlt": "Usar transporte público"
   },
   {
     "_id": "3",
@@ -49,21 +27,10 @@
     "category": "Alimentación",
     "carbon": 4,
     "description": "Opta por comidas vegetarianas al menos un día a la semana para reducir emisiones asociadas a la ganadería.",
-    "image": { 
-      "url": "https://res.cloudinary.com/ditkcgisx/image/upload/v1757544236/andar-en-bicicleta_ssrmpj.webp"
+    "image": {
+      "url": "/actions/menos-carne.svg"
     },
-    "imageAlt": "Plato de comida vegetariana",
-    "frequencies": [
-      { "type": "EveryDay", "timesPerMonth": 30, "carbon": 120 },
-      { "type": "SixAWeek", "timesPerMonth": 24, "carbon": 96 },
-      { "type": "FiveAWeek", "timesPerMonth": 20, "carbon": 80 },
-      { "type": "FourAWeek", "timesPerMonth": 16, "carbon": 64 },
-      { "type": "ThreeAWeek", "timesPerMonth": 12, "carbon": 48 },
-      { "type": "TwiceAWeek", "timesPerMonth": 8, "carbon": 32 },
-      { "type": "OnceAWeek", "timesPerMonth": 4, "carbon": 16 },
-      { "type": "OnceAFortnight", "timesPerMonth": 2, "carbon": 8 },
-      { "type": "OnceAMonth", "timesPerMonth": 1, "carbon": 4 }
-    ]
+    "imageAlt": "Reducir consumo de carne"
   },
   {
     "_id": "4",
@@ -71,15 +38,10 @@
     "category": "Energía",
     "carbon": 1,
     "description": "Apaga las luces cuando no las necesites para ahorrar energía y reducir emisiones.",
-    "image": { 
-      "url": "https://res.cloudinary.com/ditkcgisx/image/upload/v1757544236/andar-en-bicicleta_ssrmpj.webp"
+    "image": {
+      "url": "/actions/apagar-luces.svg"
     },
-    "imageAlt": "Mano apagando interruptor de luz",
-    "frequencies": [
-      { "type": "daily", "timesPerWeek": 7, "carbon": 7 },
-      { "type": "weekly", "timesPerWeek": 3, "carbon": 3 },
-      { "type": "monthly", "timesPerWeek": 4, "carbon": 4 }
-    ]
+    "imageAlt": "Apagar luces innecesarias"
   },
   {
     "_id": "5",
@@ -87,42 +49,118 @@
     "category": "Reciclaje",
     "carbon": 1,
     "description": "Lleva bolsas reutilizables al hacer compras para evitar el uso de plásticos de un solo uso.",
-    "image": { 
-      "url": "https://res.cloudinary.com/ditkcgisx/image/upload/v1757544236/andar-en-bicicleta_ssrmpj.webp"
+    "image": {
+      "url": "/actions/bolsas-reutilizables.svg"
     },
-    "imageAlt": "Bolsa reutilizable en supermercado",
-    "frequencies": [
-      { "type": "EveryDay", "timesPerMonth": 30, "carbon": 30 },
-      { "type": "SixAWeek", "timesPerMonth": 24, "carbon": 24 },
-      { "type": "FiveAWeek", "timesPerMonth": 20, "carbon": 20 },
-      { "type": "FourAWeek", "timesPerMonth": 16, "carbon": 16 },
-      { "type": "ThreeAWeek", "timesPerMonth": 12, "carbon": 12 },
-      { "type": "TwiceAWeek", "timesPerMonth": 8, "carbon": 8 },
-      { "type": "OnceAWeek", "timesPerMonth": 4, "carbon": 4 },
-      { "type": "OnceAFortnight", "timesPerMonth": 2, "carbon": 2 },
-      { "type": "OnceAMonth", "timesPerMonth": 1, "carbon": 1 }
-    ]
+    "imageAlt": "Reutilizar bolsas"
   },
   {
     "_id": "6",
     "title": "Plantar un árbol",
-    "category": "Agua",
+    "category": "Otros",
     "carbon": 10,
     "description": "Planta un árbol en tu comunidad para ayudar a capturar CO2 y mejorar el entorno.",
-    "image": { 
-      "url": "https://res.cloudinary.com/ditkcgisx/image/upload/v1757544236/andar-en-bicicleta_ssrmpj.webp"
+    "image": {
+      "url": "/actions/plantar-arbol.svg"
     },
-    "imageAlt": "Persona plantando un árbol",
-    "frequencies": [
-      { "type": "EveryDay", "timesPerMonth": 30, "carbon": 300 },
-      { "type": "SixAWeek", "timesPerMonth": 24, "carbon": 240 },
-      { "type": "FiveAWeek", "timesPerMonth": 20, "carbon": 200 },
-      { "type": "FourAWeek", "timesPerMonth": 16, "carbon": 160 },
-      { "type": "ThreeAWeek", "timesPerMonth": 12, "carbon": 120 },
-      { "type": "TwiceAWeek", "timesPerMonth": 8, "carbon": 80 },
-      { "type": "OnceAWeek", "timesPerMonth": 4, "carbon": 40 },
-      { "type": "OnceAFortnight", "timesPerMonth": 2, "carbon": 20 },
-      { "type": "OnceAMonth", "timesPerMonth": 1, "carbon": 10 }
+    "imageAlt": "Plantar un árbol",
+    "allowedFrequencies": [
+      "OnceAMonth"
     ]
+  },
+  {
+    "_id": "7",
+    "title": "Moverte en bicicleta o a pie",
+    "carbon": 3,
+    "description": "Reemplazá un viaje corto en auto por la bici o una caminata.",
+    "category": "Transporte",
+    "image": {
+      "url": "/actions/andar-en-bicicleta.svg"
+    },
+    "imageAlt": "Moverte en bicicleta o a pie"
+  },
+  {
+    "_id": "8",
+    "title": "Ducharte en 5 minutos",
+    "carbon": 1,
+    "description": "Acortá la ducha para ahorrar agua y la energía que la calienta.",
+    "category": "Agua",
+    "image": {
+      "url": "/actions/ducha-corta.svg"
+    },
+    "imageAlt": "Ducharte en 5 minutos"
+  },
+  {
+    "_id": "9",
+    "title": "Lavar la ropa con agua fría",
+    "carbon": 0.5,
+    "description": "Usá el programa en frío del lavarropas.",
+    "category": "Energía",
+    "image": {
+      "url": "/actions/lavar-agua-fria.svg"
+    },
+    "imageAlt": "Lavar la ropa con agua fría"
+  },
+  {
+    "_id": "10",
+    "title": "Secar la ropa al aire",
+    "carbon": 2,
+    "description": "Tendé la ropa en lugar de usar secarropas.",
+    "category": "Energía",
+    "image": {
+      "url": "/actions/secar-al-aire.svg"
+    },
+    "imageAlt": "Secar la ropa al aire",
+    "allowedFrequencies": [
+      "ThreeAWeek",
+      "TwoAWeek",
+      "OnceAWeek",
+      "OnceAFortnight",
+      "OnceAMonth"
+    ]
+  },
+  {
+    "_id": "11",
+    "title": "Desenchufar lo que no usás",
+    "carbon": 0.2,
+    "description": "Desconectá cargadores y aparatos en espera.",
+    "category": "Energía",
+    "image": {
+      "url": "/actions/desenchufar.svg"
+    },
+    "imageAlt": "Desenchufar lo que no usás"
+  },
+  {
+    "_id": "12",
+    "title": "Compostar restos orgánicos",
+    "carbon": 0.5,
+    "description": "Separá cáscaras y restos vegetales para hacer compost.",
+    "category": "Reciclaje",
+    "image": {
+      "url": "/actions/compostar.svg"
+    },
+    "imageAlt": "Compostar restos orgánicos"
+  },
+  {
+    "_id": "13",
+    "title": "Usar botella reutilizable",
+    "carbon": 0.1,
+    "description": "Llevá tu botella y evitá comprar envases descartables.",
+    "category": "Reciclaje",
+    "image": {
+      "url": "/actions/botella-reutilizable.svg"
+    },
+    "imageAlt": "Usar botella reutilizable"
+  },
+  {
+    "_id": "14",
+    "title": "Comprar productos locales y de estación",
+    "carbon": 1,
+    "description": "Elegí ferias y productores cercanos para reducir el transporte.",
+    "category": "Alimentación",
+    "image": {
+      "url": "/actions/productos-locales.svg"
+    },
+    "imageAlt": "Comprar productos locales y de estación"
   }
 ]
