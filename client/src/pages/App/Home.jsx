@@ -108,7 +108,7 @@ export function Home() {
 
     return (
         <>
-            <section className="flex flex-col bg-[#005840] text-white p-4 px-6 pb-22 rounded-b-[30px] md:rounded-t-[30px]">
+            <section className="flex flex-col bg-[#005840] text-white p-4 px-6 pb-22 rounded-b-[30px]">
                 <div className="flex items-start gap-4">
                     <div className="flex-1 md:flex-0">
                         <Avatar 
