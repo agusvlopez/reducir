@@ -108,7 +108,7 @@ export function Home() {
 
     return (
         <>
-            <section className="flex flex-col bg-[#005840] text-white p-4 px-6 pb-22 rounded-b-[30px]">
+            <section className="flex flex-col bg-[#005840] text-white p-4 px-6 pb-22 rounded-b-[30px] md:rounded-t-[30px]">
                 <div className="flex items-start gap-4">
                     <div className="flex-1 md:flex-0">
                         <Avatar 
@@ -135,7 +135,9 @@ export function Home() {
                                 <p>Tu huella de carbono anual:</p>
                                 <p className="font-semibold"><span className="font-bold">{isUserLoading ? '-' : userData?.carbonFootprintYearly}</span> kg de CO2</p>
                             </div>
-                            <p>Tu huella por mes: {userData?.carbonFootprintMonthly} kg de CO2</p>
+                            {userData?.carbonFootprintYearly > 0 &&
+                                <p>Tu huella por mes: {Math.max(0, Math.round(userData.carbonFootprintMonthly))} kg de CO2</p>
+                            }
 
                         </div>
                         :
@@ -148,7 +150,7 @@ export function Home() {
                                 <p className="text-sm">Huella de carbono este mes:</p>
                                 <div>
                                     <span></span>
-                                    <p className="font-semibold"><span className="font-bold">{isUserLoading ? '-' : userData?.carbon}</span> kg de CO2</p>
+                                    <p className="font-semibold"><span className="font-bold">{isUserLoading ? '-' : Math.max(0, Math.round(userData?.carbonFootprintMonthly ?? 0))}</span> kg de CO2</p>
                                 </div>                                                      
                             </div>
                             <div className="flex-1 flex justify-end">
