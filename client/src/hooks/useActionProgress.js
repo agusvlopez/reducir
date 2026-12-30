@@ -5,8 +5,9 @@ import { useAddActionToAchievedMutation, useCheckActionProgressQuery } from "../
 
 const SAVE_DELAY = 500;
 
-export function useActionProgress(userId, actionId) {
-    const [frequency, setFrequency] = useState('EveryDay');
+export function useActionProgress(userId, actionId, allowedFrequencies) {
+    const [chosenFrequency, setFrequency] = useState(null);
+    const frequency = chosenFrequency || allowedFrequencies?.[0] || 'EveryDay';
     const [days, setDays] = useState(0);
     const [loadedId, setLoadedId] = useState(null);
     const [saveStatus, setSaveStatus] = useState('idle');
@@ -22,10 +23,10 @@ export function useActionProgress(userId, actionId) {
     useEffect(() => {
         if (isFetching || isError || currentData === undefined || loadedId === actionId) return;
 
-        const savedFrequency = currentData?.frequency || 'EveryDay';
+        const savedFrequency = currentData?.frequency || null;
         setFrequency(savedFrequency);
         const savedProgress = Math.min(currentData?.progress || 0, 100);
-        setDays(Math.round((savedProgress / 100) * frequencyToChecks[savedFrequency]));
+        setDays(Math.round((savedProgress / 100) * (frequencyToChecks[savedFrequency] || 0)));
         setSaveStatus('idle');
         setLoadedId(actionId);
     }, [currentData, isFetching, isError, actionId, loadedId]);

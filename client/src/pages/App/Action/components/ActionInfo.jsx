@@ -47,7 +47,8 @@ export default function ActionInfo({ action, actionData, progressData }) {
 
                 {!isActionAddedToHabit && (
                     <>
-                        <FrequencySelector 
+                        <FrequencySelector
+                            allowed={action.allowedFrequencies} 
                             frequency={frequency}
                             onFrequencyChange={handleFrequencyChange}
                         />

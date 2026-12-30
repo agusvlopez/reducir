@@ -17,6 +17,7 @@ const categories = [
   { value: "Transporte", label: "Transporte" },
   { value: "Alimentación", label: "Alimentación" },
   { value: "Reciclaje", label: "Reciclaje" },
+  { value: "Otros", label: "Otros" },
 ];
 
 const ITEMS_PER_LOAD = 8;

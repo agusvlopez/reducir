@@ -1,13 +1,13 @@
 import { frequencyOptions } from "../../../../constants/frequencyActions";
 
-export default function FrequencySelector({ frequency, onFrequencyChange }) {
+export default function FrequencySelector({ frequency, onFrequencyChange, allowed }) {
     return (
         <div className="bg-white rounded-[30px] shadow-sm p-6">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
                 ¿Con qué frecuencia lo harás?
             </h3>
             <div className="space-y-3">
-                {frequencyOptions.map((option) => (
+                {frequencyOptions.filter((option) => !allowed || allowed.includes(option.value)).map((option) => (
                     <button
                         key={option.value}
                         onClick={() => onFrequencyChange(option.value)}
