@@ -18,7 +18,7 @@ export function NewPostModal({ isOpen, onClose, onSubmit, actionSelectedId }) {
   
   const { data: ACTIONS = [] } = useGetActionsQuery();
   const achievedActions = actionsAchievedInUser
-    .filter((achieved) => achieved.co2ReductionTotal > 0)
+    .filter((achieved) => achieved.progress >= 100)
     .map((achieved) => {
       const action = ACTIONS.find(a => a._id === achieved.id);
       // Se publica lo reducido este mes, no el valor de una sola vez

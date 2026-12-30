@@ -64,6 +64,8 @@ export const actionsSlice = apiSlice.injectEndpoints({
     checkActionProgress: builder.query({
       query: ({ userId, actionId }) => 
         `/users/check-action-progress/${userId}/${actionId}`,
+      // Sin caché: al volver a la acción no se muestra un progreso viejo
+      keepUnusedDataFor: 0,
     }),
     addAchievedAction: builder.mutation({
       query: (data) => ({
