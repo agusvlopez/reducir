@@ -7,7 +7,7 @@ export function AppLayout({ children }) {
             <header className="bg-white">
                 <Navbar />
             </header>
-            <main className="flex-grow container mx-auto pt-[88px] pb-[80px] md:pl-20 md:pb-0">
+            <main className="flex-grow container mx-auto pt-[80px] pb-[80px] md:pt-[72px] md:pl-28 md:pr-4 md:pb-0">
                 {children}
             </main>
             <footer className="bg-white shadow">
